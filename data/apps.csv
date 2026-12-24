@@ -1,0 +1,150 @@
+app_id,name,sector,url,installs
+com.phonepe.app,"PhonePe UPI, Personal Loan App",payments,http://www.phonepe.com/en/policy.html,1000000000
+com.google.android.apps.nbu.paisa.user,Google Pay: Secure UPI payment,payments,http://www.google.com/policies/privacy,1000000000
+net.one97.paytm,Paytm: Secure UPI Payments,payments,https://paytm.com/company/terms-and-conditions?company=one97&tab=privacy,500000000
+in.org.npci.upiapp,BHIM Bharat's Own Payments App,payments,https://www.bhimupi.org.in/privacy-policy,100000000
+com.mobikwik_new,"MobiKwik: Loans, UPI & Wallet",payments,https://www.mobikwik.com/privacypolicy,100000000
+com.sbi.lotusintouch,"YONO SBI: Banking, UPI & Pay",payments,https://www.onlinesbi.sbi/sbijava/Privacy_Statement.html,100000000
+com.naviapp,"Navi: UPI, Payments, Insurance",payments,https://navi.com/privacy-policy,100000000
+com.freecharge.android,Freecharge UPI & Bill Payments,payments,https://www.freechargebiz.in/termsandconditions,50000000
+com.dreamplug.androidapp,"CRED: Credit Cards, Bills, UPI",payments,https://www.cred.club/privacy,50000000
+com.csam.icici.bank.imobile,"iMobile: Loan, Cards & Banking",payments,https://www.icici.bank.in/privacy.page,50000000
+com.axis.mobile,"Axis Mobile: Pay, Invest & UPI",payments,https://www.axisbank.com/privacy-policy,50000000
+com.msf.kbank.mobile,Kotak Bank (Old),payments,https://www.kotak.com/en/privacy-policy.html,50000000
+com.bankofbaroda.mconnect,bob World:Banking & Experience,payments,https://www.bobworld.com/privacy-policy,50000000
+com.Version1,PNB ONE,payments,https://iretail.pnb.bank.in/web/L001/webpages/pnbone.html,50000000
+com.canarabank.mobility,Canara ai1- Mobile Banking App,payments,https://canarabank.bank.in/pages/privacy-policy%20of-canara-ai1-mobile-banking-app,50000000
+com.whizdm.moneyview.loans,"Moneyview: UPI, Personal Loans",lending_investing,https://moneyview.in/privacy-policy-loans,100000000
+com.kreditbee.android,"KreditBee: Personal Loans, UPI",lending_investing,https://www.kreditbee.in/privacy-policy,100000000
+com.nextbillion.groww,"Groww Stocks, Mutual Fund, IPO",lending_investing,https://groww.in/privacy-policy/,100000000
+com.msf.angelmobile,"Angel One: Stocks, Mutual Fund",lending_investing,https://www.angelone.in/privacy-policy,100000000
+in.upstox.app,Upstox Stocks IPO Mutual Funds,lending_investing,https://upstox.com/terms-of-use-and-privacy-policy/,50000000
+com.balancehero.truebalance,True Balance - Loan App & UPI,lending_investing,https://www.truebalance.io/terms-and-conditions/privacy-policy,50000000
+com.zerodha.kite3,Zerodha Kite - Trade & Invest,lending_investing,https://zerodha.com/privacy-policy,10000000
+com.policybazaar,Policybazaar - Buy Insurance,lending_investing,https://www.policybazaar.com/legal-and-admin-policies/,10000000
+com.citrus.citruspay,LazyPay: Loan App & Pay Later,lending_investing,https://secure.lazypay.in/mobile/privacy-policy,10000000
+com.paisabazaar,Paisabazaar : Credit Score App,lending_investing,http://www.paisabazaar.com/privacy-policy/,10000000
+indwin.c3.shareapp,slice: UPI credit card & bank,lending_investing,https://www.sliceit.com/privacy,10000000
+com.dhan.live,Dhan: Stock Market Trading App,lending_investing,https://dhan.co/privacy-policy/,10000000
+com.earlysalary.android,Fibe: Instant Personal Loan,lending_investing,https://fibe.in/privacy-policy,10000000
+com.stashfin.android,"Stashfin: Loan, UPI, Pay Bills",lending_investing,https://www.stashfin.com/privacy-policies,10000000
+com.aranoah.healthkart.plus,TATA 1mg Online Healthcare App,health,https://www.1mg.com/PrivacyPolicy,10000000
+com.phonegap.rxpal,PharmEasy - Healthcare App,health,https://pharmeasy.in/legal/privacy-policy,10000000
+com.apollo.patientapp,Apollo 247 - Health & Medicine,health,https://www.apollo247.com/privacy,10000000
+com.practo.fabric,Practo: Doctor Appointment App,health,https://www.practo.com/company/privacy,10000000
+fit.cure.android,cult.fit Gym Workout & Fitness,health,https://static.cure.fit/privacy_cultfit.html,10000000
+com.healthifyme.basic,Healthify: AI Diet & Fitness,health,https://www.healthifyme.com/terms-of-use/#privacySection,10000000
+in.ndhm.phr,ABHA,health,https://abdm.gov.in/abha-PRIVACY-POLICY-english,10000000
+com.intellihealth.truemeds,Truemeds Pharmacy & Diagnostic,health,https://www.truemeds.in/option/legals/policy,10000000
+com.NetmedsMarketplace.Netmeds,Netmeds - India Ki Pharmacy,health,http://www.netmeds.com/privacy-policy,10000000
+com.lybrate.phoenix,Lybrate: Online Doctor Consult,health,https://www.lybrate.com/privacy,5000000
+in.medibuddy,MediBuddy-Doctor Medicine ABHA,health,https://www.medibuddy.in/privacy-policy.html,5000000
+com.medplus.mobile.android,MedPlus Mart - Online Pharmacy,health,https://www.medplusmart.com/privacypolicy,5000000
+com.mfine,MFine: Your Healthcare App,health,https://www.mfine.co/privacy-policy/,5000000
+com.healthians.main.healthians,Healthians -Full Body Checkup,health,https://www.healthians.com/privacy-policy,5000000
+pathlabs.com.pathlabs,Dr Lal PathLabs - Blood Test,health,https://www.lalpathlabs.com/privacy-policy,5000000
+com.duolingo,Duolingo: Learn Languages,education,https://www.duolingo.com/privacy,1000000000
+com.byjus.thelearningapp,BYJU'S – The Learning App,education,https://byjus.com/tnc_app/#privacydesc,100000000
+com.unacademyapp,Unacademy: Learn & Crack Exams,education,https://unacademy.com/privacy,100000000
+xyz.penpencil.physicswala,PW - India's Learning Platform,education,https://www.pw.live/privacy-policy,50000000
+com.vedantu.app,"Vedantu | JEE-NEET, Class 1-12",education,https://www.vedantu.com/privacy-policy,50000000
+com.testbook.tbapp,Testbook: Exam Preparation App,education,https://testbook.com/privacy-policy,50000000
+in.gov.diksha.app,DIKSHA - for School Education,education,https://diksha.gov.in/term-of-use.html#privacyPolicy,50000000
+com.adda247.app,Adda247 Govt Job Exam Prep,education,https://store.adda247.com/terms.html,10000000
+com.teachmint.teachmint,Teachmint AI Connected Classes,education,https://www.teachmint.com/Privacy.html,10000000
+org.khanacademy.android,Khan Academy,education,https://khanacademy.org/about/privacy-policy,10000000
+org.coursera.android,Coursera: Grow your career,education,https://www.coursera.org/about/privacy,10000000
+com.udemy.android,Udemy - Online Courses,education,http://www.udemy.com/static/privacy,10000000
+org.edx.mobile,edX online learning,education,https://www.edx.org/edx-privacy-policy,10000000
+com.Extramarks.Smartstudy,Extramarks – The Learning App,education,http://www.extramarks.com/privacy,10000000
+com.upgrad.student,upGrad,education,https://upgrad.com/privacy/,5000000
+com.flipkart.android,Flipkart Online Shopping App,ecommerce,https://www.flipkart.com/pages/privacypolicy,1000000000
+in.amazon.mShop.android.shopping,"Amazon India Shop, Pay, miniTV",ecommerce,http://www.amazon.in/privacy,500000000
+com.myntra.android,Myntra - Fashion Shopping App,ecommerce,https://www.myntra.com/privacypolicy,100000000
+com.ril.ajio,AJIO Online Shopping App,ecommerce,https://www.ajio.com/privacypolicy,100000000
+com.fsn.nykaa,Nykaa - Beauty Shopping App,ecommerce,https://www.nykaa.com/privacy-policy,100000000
+com.snapdeal.main,Snapdeal Trendy Budget Fashion,ecommerce,https://www.snapdeal.com/page/privacy-policy,100000000
+com.jpl.jiomart,JioMart Online Shopping App,ecommerce,https://relianceretail.com/privacy-policy.html,100000000
+com.olx.southasia,OLX: Buy & Sell Near You,ecommerce,https://help.olx.in/hc/en-us/articles/10957313520925-Privacy-Policy-Current-updated-on-08-09-2021-,100000000
+com.hm.goe,H&M,ecommerce,http://www2.hm.com/content/hmonline/en_gb/customer-service/legal-and-privacy/privacy-link.html,100000000
+com.flipkart.shopsy,Shopsy Shopping App - Flipkart,ecommerce,https://www.flipkart.com/pages/shopsy-privacy-policy,100000000
+com.tul.tatacliq,Tata CLiQ Fashion Shopping,ecommerce,https://www.tatacliq.com/privacy-policy,50000000
+com.shopclues,ShopClues,ecommerce,http://m.shopclues.com/rules-and-policies.html,50000000
+com.lenskart.app,Lenskart : Eyeglasses & More,ecommerce,https://www.lenskart.com/privacy-policy?rd=n,50000000
+com.tatadigital.tcp,"Tata Neu: UPI, Cards, Rewards",ecommerce,https://www.tatadigital.com/privacy-policy,50000000
+com.indiamart.m,IndiaMART B2B Marketplace App,ecommerce,https://www.indiamart.com/privacy-policy.html,10000000
+in.swiggy.android,Swiggy: Food Instamart Dineout,food,https://www.swiggy.com/privacy-policy,100000000
+com.application.zomato,Zomato: Food Delivery & Dining,food,https://www.zomato.com/privacy,100000000
+com.grofers.customerapp,Blinkit: Groceries & more,food,https://blinkit.com/privacy,100000000
+com.bigbasket.mobileapp,bigbasket: Groceries and more,food,https://www.bigbasket.com/privacy-policy/,100000000
+com.zeptoconsumerapp,Zepto: Groceries in minutes,food,https://www.zeptonow.com/privacy-policy,100000000
+com.Dominos,Domino's Pizza - Food Delivery,food,https://www.dominos.co.in/privacy-policy,100000000
+com.mcdonalds.mobileapp,McDonald's,food,https://mcdonaldsapps.com/en-GB/legal,100000000
+com.done.faasos,EatSure Food Delivery,food,https://eatsure.app.link/privacy_policy,10000000
+com.licious,"Licious: Chicken, Fish, Sizzl",food,https://www.licious.in/privacy-policy,10000000
+com.yum.pizzahut,Pizza Hut - Delivery & Takeout,food,https://www.pizzahut.com/index.php#/privacy-policy,10000000
+com.yum.kfc,KFC India online ordering app,food,https://online.kfc.co.in/privacyPolicy,10000000
+com.il.mcdelivery,McDonald’s India Food Delivery,food,https://mcdelivery.co.in/privacy-policy,10000000
+com.freshtohome,Fresh To Home - Meat Delivery,food,https://www.freshtohome.com/terms/,10000000
+com.milkbasket.app,Milkbasket: Grocery Delivery,food,https://milkbasket.com/download/privacy-policy.html,5000000
+com.dineout.book,Dineout: Restaurant Offers,food,https://swiggy.com/dineout-privacy-policy,5000000
+com.ubercab,"Uber - Bike, Auto & Car Rides",mobility,https://www.uber.com/privacy,1000000000
+com.whereismytrain.android,Where is my Train,mobility,https://whereismytrain.in/privacypolicy,500000000
+com.booking,Booking.com: Hotels and more,mobility,http://www.booking.com/content/privacy.html,500000000
+com.olacabs.customer,"Ola: Book Cab, Auto, Bike Taxi",mobility,https://www.olacabs.com/tnc?doc=india-privacy-policy,100000000
+com.rapido.passenger,"Rapido: Bike-Taxi, Auto & Cabs",mobility,https://rapido.bike/privacy.html,100000000
+com.makemytrip,"MakeMyTrip: Hotel, Flight, Bus",mobility,https://www.makemytrip.com/legal/in/eng/privacy_policy.html,100000000
+com.ixigo.train.ixitrain,"ixigo Trains, Bus Ticket Book",mobility,https://www.iubenda.com/privacy-policy/696667,100000000
+cris.org.in.prs.ima,IRCTC Rail Connect,mobility,http://contents.irctc.co.in/en/privacypolicy.html,100000000
+in.redbus.android,"redBus Book Bus, Train Tickets",mobility,https://www.redbus.in/info/privacypolicy,100000000
+com.oyo.consumer,OYO : Hotel Booking App,mobility,https://www.oyorooms.com/privacy-policy/,100000000
+com.confirmtkt.lite,ConfirmTkt: Train Booking App,mobility,https://www.confirmtkt.com/privacypolicy.htm,100000000
+com.airbnb.android,Airbnb,mobility,https://www.airbnb.com/help/article/2855/,100000000
+com.agoda.mobile.consumer,Agoda: Cheap Flights & Hotels,mobility,http://www.agoda.com/info/agoda_privacy.html,100000000
+com.goibibo,"Goibibo: Hotel, Flight & Train",mobility,https://www.goibibo.com/info/privacy,50000000
+com.ixigo,ixigo: Flight & Hotel Booking,mobility,https://www.iubenda.com/privacy-policy/696667,10000000
+com.digilocker.android,DigiLocker,government,https://www.digilocker.gov.in/web/about/digilocker-policy,100000000
+in.gov.umang.negd.g2c,UMANG,government,https://web.umang.gov.in/uaw/pvcp.html,100000000
+nic.goi.aarogyasetu,AarogyaSetu 2.0,government,https://abdm.gov.in/Aarogya-Setu-PRIVACY-POLICY-english,100000000
+com.nic.mparivahan,NextGen mParivahan,government,https://mparivahan.parivahan.gov.in/privacy-policy.html,100000000
+com.eci.citizen,Voter Helpline,government,https://results.eci.gov.in/privacy/index.html,50000000
+in.gov.uidai.pehchaan,Aadhaar,government,https://uidai.gov.in/en/website-policies#privacy-policy,50000000
+com.nic.project.pmkisan,PMKISAN GoI,government,https://landrefapp.pmkisan.gov.in/,10000000
+com.dot.app.sancharsaathi,Sanchar Saathi,government,https://sancharsaathi.gov.in/Home/app-privacy-policy.jsp,10000000
+in.gov.ecourts.eCourtsServices,eCourts Services,government,https://app.ecourts.gov.in/App/appprivacypolicy.html,10000000
+in.net.uidai.qrcodescanner,Aadhaar QR Scanner,government,https://uidai.gov.in/en/website-policies#privacy-policy,10000000
+in.mygov.mobile,MyGov,government,https://www.mygov.in/simple-page/website-policies/,5000000
+com.nhai.rajmargyatra,Rajmargyatra,government,https://rajmargyatra.nhai.gov.in/nhai/api/v2.0/settings?type=privacy,5000000
+in.gov.negd.myscheme,myScheme,government,https://www.myscheme.gov.in/privacy-policy,1000000
+ind.nic.eshram,eShram,government,https://eshram.gov.in/privacyPolicyMobileApp,1000000
+gov.mea.pspv2,Passport Seva App,government,https://passportindia.gov.in/psp/Policy,1000000
+com.whatsapp,WhatsApp,social_media,https://www.whatsapp.com/legal/privacy-policy,10000000000
+com.facebook.katana,Facebook,social_media,https://www.facebook.com/about/privacy/,10000000000
+com.google.android.youtube,YouTube,social_media,http://www.google.com/policies/privacy,10000000000
+com.instagram.android,Instagram,social_media,http://instagram.com/legal/privacy/,5000000000
+com.truecaller,Truecaller: Phone Call Blocker,social_media,https://www.truecaller.com/privacy-policy,1000000000
+org.telegram.messenger,Telegram,social_media,https://telegram.org/privacy,1000000000
+com.snapchat.android,Snapchat,social_media,http://www.snapchat.com/privacy,1000000000
+com.twitter.android,X,social_media,http://twitter.com/privacy,1000000000
+com.linkedin.android,LinkedIn: Community & Network,social_media,https://www.linkedin.com/legal/privacy-policy,1000000000
+in.startv.hotstar,JioHotstar,social_media,https://www.hotstar.com/privacy-policy/in,1000000000
+com.spotify.music,Spotify: Music and Podcasts,social_media,https://www.spotify.com/legal/privacy-policy/,1000000000
+com.netflix.mediaclient,Netflix,social_media,http://www.netflix.com/privacy,1000000000
+com.mxtech.videoplayer.ad,MX Player: Video Player & OTT,social_media,https://mx.j2inter.com/about/privacy-policy,1000000000
+in.mohalla.sharechat,"ShareChat Status, Video & Live",social_media,https://help.sharechat.com/policies/privacy-policy,500000000
+in.mohalla.video,Moj: Free Short Drama & Reels,social_media,https://help.mojapp.in/policies/privacy-policy/,500000000
+com.ludo.king,Ludo King®,gaming,https://www.gametionglobal.com/privacypolicy.htm,1000000000
+com.king.candycrushsaga,Candy Crush Saga,gaming,https://king.com/privacyPolicy,1000000000
+com.kiloo.subwaysurf,Subway Surfers,gaming,https://sybogames.com/privacy-policy/,1000000000
+com.roblox.client,Roblox,gaming,https://www.roblox.com/info/privacy,1000000000
+com.miniclip.eightballpool,8 Ball Pool,gaming,https://www.miniclip.com/privacy-policy,1000000000
+com.outfit7.mytalkingtomfree,My Talking Tom,gaming,https://talkingtomandfriends.com/privacy-policy-games/en,1000000000
+com.dts.freefiremax,Free Fire MAX: Storm Arena,gaming,https://content.garena.com/legal/pp/pp_en.html,500000000
+com.supercell.clashofclans,Clash of Clans,gaming,https://supercell.com/en/privacy-policy/,500000000
+com.supercell.clashroyale,Clash Royale,gaming,https://supercell.com/en/privacy-policy/,500000000
+com.innersloth.spacemafia,Among Us,gaming,https://www.innersloth.com/privacy.php,500000000
+com.ea.gp.fifamobile,EA SPORTS FC Soccer Mobile 27,gaming,http://privacy.ea.com/en,500000000
+com.miniclip.carrom,Carrom Pool: Disc Game,gaming,https://www.miniclip.com/privacy-policy,500000000
+com.king.candycrushsodasaga,Candy Crush Soda Saga,gaming,https://king.com/privacyPolicy,500000000
+com.dream11.fantasy.cricket.football.kabaddi,Dream11,gaming,https://www.dream11.com/about-us/privacypolicy,100000000
+com.pubg.imobile,BGMI: FPS Battle Royale,gaming,https://terms.krafton.com/en/privacy_policy/bgmi,100000000

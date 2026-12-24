@@ -1,0 +1,166 @@
+# DPDP-Lens
+
+**Evidence-verified LLM auditing of privacy policies under India's Digital Personal Data Protection (DPDP) Act, 2023**
+
+[![tests](https://github.com/Mukkandi-Sridhar/dpdp-lens/actions/workflows/tests.yml/badge.svg)](https://github.com/Mukkandi-Sridhar/dpdp-lens/actions/workflows/tests.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+
+DPDP-Lens reads a privacy policy and checks it against 23 requirements based on the DPDP Act, 2023 and the DPDP Rules,
+2025. For each requirement a language model gives a verdict and must quote the policy. Ordinary code then checks the quote,
+and a claim without valid evidence is not accepted.
+
+| Check | What it rejects |
+|---|---|
+| **Quote check** | Text that is not in the policy. Numbers and negative words ("not", "never") must match exactly |
+| **Topic check** | A real sentence about a different subject |
+| **Scope check** | A right offered only to foreign residents, such as copied GDPR or CCPA text |
+
+> **Not legal advice.** DPDP-Lens checks what a policy *says*, not what a company *does*. Most of the duties apply from about
+> 13 May 2027, so an audit today measures *readiness*, not violations. The legal references were compared with the Gazette
+> text by the author, not by a lawyer (see [docs/law/review.md](docs/law/review.md)).
+
+## Status
+
+Research prototype. **Accuracy has not been measured yet**: it needs policies labelled by a person, which is the next step.
+
+First audit: 115 popular Indian apps, `gpt-4o-mini`, 2,415 verdicts.
+
+| Requirement | Policies the tool marked `present` or `partial` (of 115) |
+|---|---|
+| Security safeguards | 109 |
+| Right to erase data | 85 |
+| Breach notification to users | 13 |
+| Notice in an Indian language | 9 |
+| Right to nominate | 8 |
+| Complaint to the Data Protection Board | 4 |
+
+The checks rejected 131 of the model's 1,373 "covered" claims (9.5%): 99 off topic, 27 not found word for word and 5 for
+foreign residents only. Few quotes were invented: 16 of the 27 were real sentences joined together. These are unverified
+tool outputs, and some are known to be wrong. All results and limits are in [docs/RESULTS.md](docs/RESULTS.md).
+
+## How it works
+
+```
+policy URL ─► fetch + snapshot (SHA-256) ─► headless render if needed
+          ─► split into paragraphs that keep their heading path
+          ─► tag each paragraph's jurisdiction (global / india / eu_uk / us_state / other)
+          ─► per requirement: BM25 + embedding search, fused with Reciprocal Rank Fusion
+          ─► LLM verdict with verbatim quotes (JSON)
+          ─► quote check ─► topic check ─► scope check ─► optional multi-run vote
+          ─► report card (JSON, Markdown, HTML)
+```
+
+Two items are computed by rules, not the model: **T1** (policy dated on or after 11 Aug 2023) and **S1** (rights
+offered to Indian users and not only to foreign residents). Every model call is cached, so re-running an audit
+is free and gives the same result.
+
+## Example output
+
+```
+| ✅ | N1 | Personal data collected is described | present | "We collect your name, mobile number, …" |
+| ❌ | R3 | Right to erase data | absent `foreign_scope_only` | "If you are a resident of the EEA, …" |
+| ❔ | N5 | Complaint to the Data Protection Board | unclear `unverified_evidence` | quote not found in policy |
+| ❌ | T1 | Updated after the Act was passed | absent | "Last updated: 5th January, 2022" |
+```
+
+Each audit also writes a JSON record (verdicts, quotes and where they were found, model, prompt hash, checklist
+version and a SHA-256 of the exact page that was read) and a self-contained HTML report card.
+
+## Install
+
+```bash
+git clone https://github.com/Mukkandi-Sridhar/dpdp-lens.git && cd dpdp-lens
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+cp .env.example .env   # add your OPENROUTER_API_KEY or OPENAI_API_KEY
+```
+
+Pages built with JavaScript are rendered with a local Chrome/Chromium when needed (`--render auto`).
+
+## Use
+
+```bash
+# one policy (URL or local .html/.txt)
+.venv/bin/dpdp-lens audit https://example.com/privacy-policy --name example
+
+# many apps: CSV with columns app_id,name,sector,url  (resumable)
+.venv/bin/dpdp-lens batch data/apps.csv --out data/runs/v0.1
+
+# audit a fixed set of the saved policies: dev (10), main (40) or all (115)
+.venv/bin/python scripts/run_audit.py --set dev --out data/runs/dev
+.venv/bin/python scripts/summarise_run.py data/runs/dev/results.jsonl
+
+# the checklist, and the legal references still to verify
+.venv/bin/dpdp-lens checklist
+.venv/bin/dpdp-lens checklist --unverified
+```
+
+Options for experiments: `--runs 3` (ask three times and vote; disagreement gives `unclear`), `--k` (excerpts
+per requirement), `--no-embeddings` (BM25 only), `--no-quote-check`, `--no-topic-check`, `--no-scope-check` (ablations),
+`--model gpt-4o`. The default model is `gpt-4o-mini`, and the program stops before its total
+spending passes `DPDP_LENS_BUDGET_USD` (default $2).
+
+## See it work without an API key
+
+```bash
+.venv/bin/python scripts/demo.py               # every step on one real policy (sample AI answers, marked as samples)
+.venv/bin/python scripts/test_proof_check.py   # are true quotes accepted and false quotes rejected?
+.venv/bin/python scripts/test_search.py        # does the search find the right paragraph?
+```
+
+These scripts and `run_audit.py` read saved policies, which are not in the repository. First run `scripts/collect_policies.py`,
+then `scripts/scan_corpus.py`. Policies may have changed since our copy, so your numbers can differ.
+
+## The checklist
+
+[`src/dpdp_lens/checklists/dpdp.yaml`](src/dpdp_lens/checklists/dpdp.yaml) has 23 items in seven groups:
+notice (N1–N6), rights (R1–R5), grievance (G1–G2), data handling (D1–D4), children (C1–C3), scope (S1) and
+currency (T1–T2). Each statutory item names its section of the Act or rule of the Rules. Edit the YAML to change
+the checklist; no code change is needed.
+
+## Research use
+
+DPDP-Lens was built for a measurement study of the readiness of popular Indian apps' privacy notices. See
+[docs/METHODOLOGY.md](docs/METHODOLOGY.md) for the research questions, baselines, metrics and annotation protocol.
+
+## Tests
+
+```bash
+.venv/bin/pytest
+```
+
+The tests use a fictional policy and a fake model, so they need no API key.
+
+## Documentation
+
+| Read this | To learn |
+|---|---|
+| [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) | **Start here.** What the project is, why it matters, what is new, in simple words |
+| [docs/CHECKLIST.md](docs/CHECKLIST.md) | All 23 requirements in plain words, with the law sections |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the code works, step by step and file by file |
+| [docs/METHODOLOGY.md](docs/METHODOLOGY.md) | The research method: questions, data, baselines, metrics, statistics |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | What is done, what is next, and the risks |
+| [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md) | Dated record of what was done and found |
+| [docs/RESULTS.md](docs/RESULTS.md) | Every result measured so far, with its limits |
+| [docs/LEGAL_LANDSCAPE.md](docs/LEGAL_LANDSCAPE.md) | DPDP vs GDPR, CCPA and PIPL; rights India lacks; existing tools |
+| [docs/GLOSSARY.md](docs/GLOSSARY.md) | Meaning of every legal, project and AI term |
+| [docs/law/README.md](docs/law/README.md) | Getting the official Act and Rules and verifying the checklist |
+
+## Data
+
+`data/` holds the app list, policy URLs, SHA-256 fingerprints and summary results. The copied policy texts and the answers for
+each app are **not** published. Policies change, so a page collected today may differ from the one audited in December 2026.
+
+## Related work
+
+The closest work is APLiance (Dhakar, Sural and Sinha, [arXiv:2604.10832](https://arxiv.org/abs/2604.10832)), which checks
+privacy policies against Sections 1 to 7 of the DPDP Act. See [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+
+## Contributing and citing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections to the legal checklist are especially welcome. To cite the project, use
+[CITATION.cff](CITATION.cff).
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE).

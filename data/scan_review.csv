@@ -1,0 +1,13 @@
+app_id,check,reason
+in.ndhm.phr,date,site-wide footer date next to a visitor counter
+nic.goi.aarogyasetu,date,site-wide footer date next to a visitor counter
+in.gov.uidai.pehchaan,date,site-wide date on a government page; not tied to the policy
+com.freecharge.android,nominate,about nominating an arbitrator
+com.mobikwik_new,breach_notice,notice to UIDAI only; not to users
+com.balancehero.truebalance,breach_notice,breach of contract; not a data breach
+com.paisabazaar,breach_notice,notice to partners and authorities; not to users
+in.gov.diksha.app,breach_notice,asks the user to report a breach
+com.teachmint.teachmint,breach_notice,describes Philippine law
+com.upgrad.student,child_age_below_18,only describes the GDPR age
+com.teachmint.teachmint,child_age_below_18,US COPPA section; the main policy uses 18
+com.ril.ajio,child_age_below_18,clothing sizes in the page menu

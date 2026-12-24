@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.env
+# audit outputs, snapshots and the LLM cache are produced locally
+data/cache.sqlite
+data/snapshots/
+data/reports/
+data/runs/
+docs/law/*.pdf
+# labelling sheets contain copied policy text
+data/labels/*/*.xlsx

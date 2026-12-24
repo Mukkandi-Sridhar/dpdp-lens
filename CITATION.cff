@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use DPDP-Lens, please cite it as below."
+title: "DPDP-Lens: Evidence-Verified LLM Auditing of Privacy Policies under India's DPDP Act, 2023"
+type: software
+authors:
+  - family-names: "Mukkandi"
+    given-names: "Sridhar"
+version: 0.1.0
+date-released: 2026-12-24
+license: Apache-2.0
+repository-code: "https://github.com/Mukkandi-Sridhar/dpdp-lens"

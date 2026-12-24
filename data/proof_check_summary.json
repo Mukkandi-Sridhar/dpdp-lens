@@ -1,0 +1,32 @@
+{
+  "copied": {
+    "tested": 2300,
+    "accepted": 2300,
+    "should_be_accepted": true,
+    "correct_percent": 100.0
+  },
+  "typo": {
+    "tested": 2295,
+    "accepted": 2277,
+    "should_be_accepted": true,
+    "correct_percent": 99.2
+  },
+  "borrowed": {
+    "tested": 2298,
+    "accepted": 8,
+    "should_be_accepted": false,
+    "correct_percent": 99.7
+  },
+  "negated": {
+    "tested": 897,
+    "accepted": 0,
+    "should_be_accepted": false,
+    "correct_percent": 100.0
+  },
+  "number": {
+    "tested": 155,
+    "accepted": 0,
+    "should_be_accepted": false,
+    "correct_percent": 100.0
+  }
+}

@@ -1,0 +1,317 @@
+# DPDP-Lens checklist
+#
+# Machine-checkable notice duties under India's Digital Personal Data
+# Protection Act, 2023 (the Act) and the DPDP Rules, 2025 (the Rules,
+# G.S.R. 846(E), notified 13/14 Nov 2025).
+#
+# On 2026-12-11 every legal_basis entry was checked against the Gazette text of
+# the Act (No. 22 of 2023) and the Rules (G.S.R. 846(E)); see
+# docs/law/review.md. This is a student's reading, NOT legal advice; a legal
+# review is still needed. A new entry starts as `verified: false`; run
+# `dpdp-lens checklist --unverified` to list such entries.
+#
+# Most notice duties in the Rules (Rules 3, 5-16) apply from about 13 May 2027,
+# so an audit before that date measures READINESS, not violations.
+#
+# kind:
+#   statutory      a duty stated in the Act or Rules
+#   derived        a measurement this project adds (not itself a legal duty)
+# india_right: true  -> evidence found only in an EU/UK/US-state section does
+#                       not count (it does not cover Indian users).
+# proof_words: a quote must contain one of these (a search pattern), or it is not proof for this requirement.
+# verdicts: present | partial | absent | not_applicable | unclear
+
+version: "0.2.1"
+instrument_names:
+  act: "Digital Personal Data Protection Act, 2023"
+  rules: "Digital Personal Data Protection Rules, 2025"
+
+requirements:
+
+  # ---------------------------------------------------------------- notice
+  - id: N1
+    category: notice
+    kind: statutory
+    title: Personal data collected is described
+    question: Does the policy describe which personal data the company collects?
+    present_if: Lists the kinds of personal data collected (e.g. name, phone, location, payment data).
+    partial_if: Mentions collecting "information" only in vague terms with no categories.
+    legal_basis:
+      - {instrument: act, provision: "s.5(1)(i)", verified: true}
+      - {instrument: rules, provision: "r.3(b)(i)", verified: true}
+    queries: [information we collect, personal data we collect, data we collect, categories of personal information, name email phone number location]
+
+  - id: N2
+    category: notice
+    kind: statutory
+    title: Purpose of processing is specified
+    question: Does the policy state the specific purposes for which personal data is processed?
+    present_if: States concrete purposes (e.g. to deliver orders, to process payments) linked to the data.
+    partial_if: Only generic purposes such as "to improve our services" or "for business purposes".
+    legal_basis:
+      - {instrument: act, provision: "s.5(1)(i)", verified: true}
+      - {instrument: rules, provision: "r.3(b)(ii)", verified: true}
+    queries: [how we use your information, purpose of processing, we use your personal data to, why we collect]
+
+  - id: N3
+    category: notice
+    kind: statutory
+    title: How to withdraw consent is explained
+    question: Does the policy tell users how they can withdraw their consent?
+    present_if: Describes a way to withdraw consent (setting, link, email, form).
+    partial_if: Says consent can be withdrawn but gives no way to do it.
+    legal_basis:
+      - {instrument: act, provision: "s.5(1)(ii) read with s.6(4)", verified: true}
+    queries: [withdraw consent, withdraw your consent, revoke consent, opt out, unsubscribe]
+    proof_words: 'withdr[ae]w|revo[kc]|opt(?:ing)?[ -]?out|unsubscribe'
+    india_right: true
+
+  - id: N4
+    category: notice
+    kind: statutory
+    title: Withdrawal is as easy as giving consent
+    question: Is the way to withdraw consent concrete and comparably easy to giving consent (for example an in-app setting or direct link), rather than a burdensome process?
+    present_if: An in-app/online control or direct link to withdraw, without extra hurdles.
+    partial_if: Only by writing to an email/postal address, or with conditions.
+    legal_basis:
+      - {instrument: act, provision: "s.6(4)", verified: true}
+      - {instrument: rules, provision: "r.3(c)(i)", verified: true}
+    queries: [withdraw consent at any time, as easily as, settings, manage permissions, opt out link]
+    proof_words: 'withdr[ae]w|revo[kc]|opt(?:ing)?[ -]?out|unsubscribe'
+    india_right: true
+
+  - id: N5
+    category: notice
+    kind: statutory
+    title: Complaint to the Data Protection Board explained
+    question: Does the policy tell users they can complain to the Data Protection Board of India, and how?
+    present_if: Names the Data Protection Board (of India) as a place to complain.
+    partial_if: Mentions a regulator or "relevant authority" without naming the Board.
+    legal_basis:
+      - {instrument: act, provision: "s.5(1)(iii)", verified: true}
+    queries: [Data Protection Board, complaint to the Board, lodge a complaint with, supervisory authority, regulator]
+    proof_words: '\bBoard\b|regulator|authorit'
+
+  - id: N6
+    category: notice
+    kind: statutory
+    title: Notice available in an Indian language
+    question: Does the policy say it is available in Hindi or another language of the Eighth Schedule of the Constitution, or offer a language choice?
+    present_if: States availability in an Indian language or links to such a version.
+    partial_if: Mentions translations without naming Indian languages.
+    legal_basis:
+      - {instrument: act, provision: "s.5(3)", verified: true}
+    queries: [available in Hindi, language, translation, Eighth Schedule, regional language, vernacular, Tamil, Telugu, Bengali, Marathi, Kannada, Malayalam, Gujarati]
+    proof_words: 'language|Hindi|Tamil|Telugu|Bengali|Marathi|Kannada|Malayalam|Gujarati|translat'
+
+  # ---------------------------------------------------------------- rights
+  - id: R1
+    category: rights
+    kind: statutory
+    title: Right to access a summary of data
+    question: Does the policy tell users they can obtain a summary of their personal data being processed (or a copy) and with whom it was shared?
+    present_if: States a right to access/obtain information about one's data.
+    partial_if: Access is mentioned only as "contact us for questions".
+    legal_basis:
+      - {instrument: act, provision: "s.11(1)(a)", verified: true}
+    queries: [right to access, access your personal data, copy of your data, summary of personal data, request information]
+    proof_words: 'access|\bcopy|\bcopies|review|summary|obtain|know (?:what|whether|which)|consult'
+    india_right: true
+
+  - id: R2
+    category: rights
+    kind: statutory
+    title: Right to correct and update data
+    question: Does the policy tell users they can correct, complete or update their personal data?
+    present_if: States a right/way to correct or update data.
+    legal_basis:
+      - {instrument: act, provision: "s.12(1), s.12(2)", verified: true}
+    queries: [correct your data, update your information, rectification, inaccurate data, edit your profile]
+    proof_words: 'correct|updat|rectif|amend|edit|modif|inaccura'
+    india_right: true
+
+  - id: R3
+    category: rights
+    kind: statutory
+    title: Right to erase data
+    question: Does the policy tell users they can have their personal data erased (deleted), and how?
+    present_if: States a right/way to delete data or the account.
+    partial_if: Deletion possible only by closing the account with no description of the data removed.
+    legal_basis:
+      - {instrument: act, provision: "s.12(1), s.12(3)", verified: true}
+    queries: [delete your data, erasure, delete your account, right to be forgotten, remove your information]
+    proof_words: 'delet|eras|remov|forgotten|clos(?:e|ing|ure)'
+    india_right: true
+
+  - id: R4
+    category: rights
+    kind: statutory
+    title: Right to nominate
+    question: Does the policy tell users they can nominate another person to exercise their rights in case of death or incapacity?
+    present_if: Mentions nomination of another individual.
+    legal_basis:
+      - {instrument: act, provision: "s.14(1)", verified: true}
+    queries: [nominate, nominee, nomination, in the event of death or incapacity, legal heir]
+    proof_words: 'nominat|nominee|death|incapacit|legal heir'
+    india_right: true
+
+  - id: R5
+    category: rights
+    kind: statutory
+    title: Response time for rights requests
+    question: Does the policy state the time within which the company will respond to rights or grievance requests?
+    present_if: States a response period (the Rules set a maximum of 90 days for grievances).
+    partial_if: Promises a response "promptly" or "as soon as possible" without a period.
+    legal_basis:
+      - {instrument: rules, provision: "r.14(3)", verified: true}
+    queries: [within days, respond to your request, response time, we will respond within, 30 days, 90 days]
+    proof_words: '\b(?:hour|day|week|month)s?\b|prompt|as soon as|timely|expeditious|delay|earliest|reasonable (?:time|period)'
+
+  # ------------------------------------------------------------- grievance
+  - id: G1
+    category: grievance
+    kind: statutory
+    title: Grievance redressal mechanism
+    question: Does the policy describe how users can raise a grievance about their personal data with the company?
+    present_if: Describes a grievance process or a grievance officer.
+    legal_basis:
+      - {instrument: act, provision: "s.8(10), s.13", verified: true}
+    queries: [grievance officer, grievance redressal, complaints, raise a grievance, contact us about privacy]
+    proof_words: 'grievance|complain|redress|nodal|dispute'
+
+  - id: G2
+    category: grievance
+    kind: statutory
+    title: Contact person for data questions
+    question: Does the policy publish the business contact details of a Data Protection Officer or a person who can answer questions about personal data processing?
+    present_if: Gives a named role (DPO, grievance officer, privacy officer) with contact details.
+    partial_if: Only a generic support email/phone with no privacy role.
+    legal_basis:
+      - {instrument: act, provision: "s.8(9)", verified: true}
+      - {instrument: rules, provision: "r.9", verified: true}
+    queries: [Data Protection Officer, DPO, grievance officer, privacy officer, nodal officer, questions about this policy contact]
+    proof_words: 'officer|\bDPO\b|contact|e-?mail|@'
+
+  # ---------------------------------------------------------- data handling
+  - id: D1
+    category: data_handling
+    kind: statutory
+    title: Retention and erasure after purpose ends
+    question: Does the policy say how long personal data is kept and that it is erased when no longer needed for the purpose?
+    present_if: States retention periods or the rule that data is erased when the purpose is served.
+    partial_if: Says data is kept "as long as necessary" with no erasure commitment.
+    legal_basis:
+      - {instrument: act, provision: "s.8(7)", verified: true}
+      - {instrument: rules, provision: "r.8(1), r.8(3)", verified: true}
+    queries: [data retention, how long we keep, retain your information, delete when no longer needed, retention period]
+    proof_words: 'retain|retention|delet|eras|stor(?:e|age)|\bke(?:ep|pt)\b|dispos|destroy|anonymi'
+
+  - id: D2
+    category: data_handling
+    kind: statutory
+    title: Breach notification to users
+    question: Does the policy say the company will inform affected users (and the Board) of a personal data breach?
+    present_if: Commits to notifying users of a breach.
+    partial_if: Mentions breaches without a commitment to notify users.
+    legal_basis:
+      - {instrument: act, provision: "s.8(6)", verified: true}
+      - {instrument: rules, provision: "r.7(1), r.7(2)", verified: true}
+    queries: [data breach, personal data breach, notify you, security incident, unauthorized access]
+    proof_words: 'breach|unauthori[sz]ed access|security incident|compromise'
+
+  - id: D3
+    category: data_handling
+    kind: statutory
+    title: Security safeguards described
+    question: Does the policy describe security safeguards used to protect personal data? (This checks the text only, not real security.)
+    present_if: Names concrete measures (encryption, access control, etc.).
+    partial_if: Only "we take reasonable security measures".
+    legal_basis:
+      - {instrument: act, provision: "s.8(5)", verified: true}
+      - {instrument: rules, provision: "r.6(1)", verified: true}
+    queries: [security, encryption, safeguards, protect your information, access controls]
+    proof_words: '\bsecur|encrypt|safeguard|protect(?!\w* (?:our|the) rights)'
+
+  - id: D4
+    category: data_handling
+    kind: statutory
+    title: Sharing with others disclosed
+    question: Does the policy disclose the categories of other companies or processors with whom personal data is shared?
+    present_if: Lists categories or names of recipients (payment processors, delivery partners, advertisers...).
+    partial_if: Says data "may be shared with third parties" with no categories.
+    legal_basis:
+      - {instrument: act, provision: "s.11(1)(b)", verified: true}
+    queries: [share your information, third parties, service providers, disclose, partners, processors]
+
+  # --------------------------------------------------------------- children
+  - id: C1
+    category: children
+    kind: statutory
+    title: Verifiable parental consent for children
+    question: Does the policy require verifiable consent of a parent or lawful guardian before processing a child's personal data?
+    present_if: States that parental consent is obtained (and verified) for children.
+    partial_if: Asks children to "get permission" with no verification, or only says children may not use the service.
+    not_applicable_if: Never; the Act's child definition (under 18) makes this relevant to any consumer service.
+    legal_basis:
+      - {instrument: act, provision: "s.9(1)", verified: true}
+      - {instrument: rules, provision: "r.10(1)", verified: true}
+    queries: [children, minors, under the age of, parental consent, parent or guardian]
+    proof_words: 'parent|guardian|child|minor|under (?:the age of )?1\d|age of 1\d'
+
+  - id: C2
+    category: children
+    kind: statutory
+    title: No tracking or targeted ads for children
+    question: Does the policy commit not to track, behaviourally monitor or target advertising at children?
+    present_if: Explicitly excludes tracking/behavioural monitoring/targeted ads for children.
+    legal_basis:
+      - {instrument: act, provision: "s.9(3)", verified: true}
+    queries: [children advertising, targeted advertising, behavioural monitoring, tracking children, minors ads]
+    proof_words: 'child|minor|\bkids?\b'
+
+  - id: C3
+    category: children
+    kind: derived
+    title: Child means under 18
+    question: Does the policy treat a person under 18 as a child (as the Act does), rather than using a lower age such as 13 or 16?
+    present_if: Uses 18 as the age of a child/minor.
+    absent_if: Uses a lower threshold (13, 16) or no age at all.
+    legal_basis:
+      - {instrument: act, provision: "s.2(f) definition of child", verified: true}
+    queries: [under the age of 18, under 13, under 16, minor, years of age]
+    proof_words: '\b18\b|eighteen'
+
+  # ------------------------------------------------------ scope and update
+  - id: S1
+    category: scope
+    kind: derived
+    method: rule   # computed from the scope check on the india_right items
+    title: Rights cover Indian users
+    question: Are users' data rights offered to all users (or to Indian users), rather than only to residents of the EU/UK/California or another foreign jurisdiction?
+    present_if: Rights are stated generally or explicitly for India.
+    absent_if: Rights appear only in sections limited to foreign residents.
+    legal_basis: []
+    queries: [your rights, if you are a resident of, EEA residents, California residents, GDPR, India]
+
+  - id: T1
+    category: currency
+    kind: derived
+    method: rule   # computed from the policy's last-updated date
+    title: Updated after the Act was passed
+    question: Does the policy show a last-updated or effective date on or after 11 August 2023 (when the Act was enacted)?
+    present_if: Shows such a date.
+    absent_if: Shows an earlier date.
+    unclear_if: Shows no date.
+    legal_basis: []
+    queries: [last updated, effective date, updated on, revised]
+
+  - id: T2
+    category: currency
+    kind: derived
+    title: Mentions the DPDP Act
+    question: Does the policy refer to the Digital Personal Data Protection Act, 2023 (or the DPDP Rules)?
+    present_if: Names the DPDP Act or Rules.
+    partial_if: Refers only to the IT Act 2000 / SPDI Rules 2011.
+    legal_basis: []
+    queries: [Digital Personal Data Protection Act, DPDP, Information Technology Act, SPDI Rules, applicable law]
+    proof_words: 'Digital Personal Data|\bDPDP|Information Technology|\bSPDI\b|Sensitive Personal Data'

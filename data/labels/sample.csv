@@ -1,0 +1,46 @@
+set,app_id,name,sector,sha256,n_paragraphs
+pilot,in.upstox.app,Upstox Stocks IPO Mutual Funds,lending_investing,861442c71bb9891308db5c1cdb323d23ab015eea4c0b3915defac9aa8b454d86,70
+pilot,com.bankofbaroda.mconnect,bob World:Banking & Experience,payments,6c86b7d9c53213627ac3735c34c028abf1d41832d8306c6e2201536a26d359ef,20
+pilot,com.tul.tatacliq,Tata CLiQ Fashion Shopping,ecommerce,636953df08a5b453a9da9ceedb4cfb9a4474b6b753891feb2dbcac541b77df96,33
+pilot,com.truecaller,Truecaller: Phone Call Blocker,social_media,cdc54a853f89ac8551d8a490ccf5311729e0bfcb4a113924f10e1dbfb2dd475f,35
+pilot,in.swiggy.android,Swiggy: Food Instamart Dineout,food,5d126ebac2d25b30081e030ecb76bb654120bcfccafa52eac186bbcb0b1a2fc0,44
+main,com.flipkart.android,Flipkart Online Shopping App,ecommerce,275a545c129f799969b1d6086b0c2494da2ee1df0c73bd5072928b55c5c0b005,35
+main,com.shopclues,ShopClues,ecommerce,e55d7d1d15a38d2050c714c61ec98fd7ec68edd8172e4e7203ff8009bac2a49f,32
+main,com.fsn.nykaa,Nykaa - Beauty Shopping App,ecommerce,e9d8ea0288f90106d356260086d797ef6f253e1701e92e9092935eae296f5f69,52
+main,com.indiamart.m,IndiaMART B2B Marketplace App,ecommerce,5be0bf6bb09ffbacec844099d1cae400f45bb72871b550b8b8ea536a21de73f6,19
+main,com.testbook.tbapp,Testbook: Exam Preparation App,education,8c38fa1230bf7ab6b2384c0ad8247134bc74f45bec33b388623919523f6c0de6,19
+main,org.coursera.android,Coursera: Grow your career,education,f1b3e792a9da6bfd6587a7da445b77a78aabbedd29ed75de1b274c835b4ea39f,87
+main,com.teachmint.teachmint,Teachmint AI Connected Classes,education,404fd2213788dcf1564c179409216022797c24ca3816560967db22c7b8996a11,83
+main,org.edx.mobile,edX online learning,education,1748dd1f9006d8dba5d6f7bf8e289ad6486eccbc6e228dd15d8ad978ca5b3e82,69
+main,com.licious,"Licious: Chicken, Fish, Sizzl",food,3bcd50a1a1f12268238fa14c7159459ee4ee0901db5a7f08602eb838f5ba3982,26
+main,com.Dominos,Domino's Pizza - Food Delivery,food,9527fe9b1975d9c68ed94ca3bb1497ea48a3afd537759146bde1a9454ce35f47,21
+main,com.application.zomato,Zomato: Food Delivery & Dining,food,0a4c5c9f286b4fbe2bc082dfb9af248559c7f1d6670b5bee8523bf837b5ba1e7,78
+main,com.done.faasos,EatSure Food Delivery,food,65479d1e3ae9f518ae9262842db43c298e16ec00a3af3a0228dbc3eb0c8d1a40,38
+main,com.supercell.clashofclans,Clash of Clans,gaming,e1b254175d9400d2d9660a666f541bb921795d7de7b1375f218d83a08b5e2d0d,55
+main,com.miniclip.eightballpool,8 Ball Pool,gaming,2381b66c63f65c76d52341df4308d2a2134e499397dbf3c9a1447dd2edd205dc,71
+main,com.dream11.fantasy.cricket.football.kabaddi,Dream11,gaming,8d57568482f8507ecd491aa7eb82fbb4aed73b9cf8cecf88acb1a947e220bbe2,29
+main,com.ludo.king,Ludo King®,gaming,a6a6396ef0f2f569595322f7437876cfe8d35a848bf6fe290c5792f14590b3df,40
+main,in.gov.ecourts.eCourtsServices,eCourts Services,government,2b97c3a0bd04e6de758f4f31097e131c5ca6eac12d6d70564831ff7132f2806f,9
+main,com.eci.citizen,Voter Helpline,government,758d07bf864832182fb2fc479704b4840c72eaae9457d949a44630e59017b525,20
+main,com.nhai.rajmargyatra,Rajmargyatra,government,479aa0aa77883409f3d3812f1401d9067f941fe7899a1c2f6df0b3576e87edac,11
+main,nic.goi.aarogyasetu,AarogyaSetu 2.0,government,57b92e6afd517e0f221c310061e33aa8c3b746d0fd5543ef2a8a4dfcd4554be1,22
+main,in.ndhm.phr,ABHA,health,2be312462dbbfc3558f506f7bd8fca8a330c242d04767aa2fd6acd600a0ef6eb,28
+main,com.NetmedsMarketplace.Netmeds,Netmeds - India Ki Pharmacy,health,6e41c85bf79025b2ad017713b183758d80f24abdc3cdece301dab10631490f26,38
+main,com.lybrate.phoenix,Lybrate: Online Doctor Consult,health,b361c10b3436bb323e2a3cc266404c6cfd361823230ef90fec1cd2b98d71ca6d,24
+main,fit.cure.android,cult.fit Gym Workout & Fitness,health,fbb5d48153523de4198d477125568a0b65c825afcc94865dc70677d1d07a2cd3,39
+main,com.zerodha.kite3,Zerodha Kite - Trade & Invest,lending_investing,335416d9cf19e5ae7448eebf307ec4720786287da2020992d221299b1b4c28b7,30
+main,com.policybazaar,Policybazaar - Buy Insurance,lending_investing,c5bbc28d218c60bf4365caa3936ad2637d39a87b9191f8e0ccca82bc1bd49f7a,284
+main,indwin.c3.shareapp,slice: UPI credit card & bank,lending_investing,8e4dc33fbeb71fb01c03c35f3f0fcae7d42faba3f6000403f7d75aa52931990d,44
+main,com.paisabazaar,Paisabazaar : Credit Score App,lending_investing,6def6bf0202c9bfa08ab22bd6be7328be1186d7be798192369fd6993c8acd927,40
+main,com.agoda.mobile.consumer,Agoda: Cheap Flights & Hotels,mobility,3197d7a638f33b5c78c839091d9a7e37d845e6bd834750350fb35ba6de0dba3a,121
+main,cris.org.in.prs.ima,IRCTC Rail Connect,mobility,a3c31396a2dece461cc16f748bbe7d117c890b0e3dd35043a0e816a43609f185,21
+main,com.oyo.consumer,OYO : Hotel Booking App,mobility,57167b7d680d861bcd8848d88693b160cb5318cf4490d86e3e5a961c0fde6646,44
+main,in.redbus.android,"redBus Book Bus, Train Tickets",mobility,88bf51032cce43cd5caa8378075e5460b4010ab806b5551ecaccd14c58e095b0,54
+main,com.freecharge.android,Freecharge UPI & Bill Payments,payments,30158bcee45aaa637034dd41bd689115e69b0457302975a12ebd2efc29881087,379
+main,com.sbi.lotusintouch,"YONO SBI: Banking, UPI & Pay",payments,bd23c2753d93e355a882ab3739ca6d75a986ef019999ad04765b580d2d467f3f,9
+main,com.Version1,PNB ONE,payments,8372b1b0a743124840d6cfd8788481fed02f88d972cc5de7a7864a34b476a665,9
+main,com.csam.icici.bank.imobile,"iMobile: Loan, Cards & Banking",payments,f301c9e66cd33b72fd7ffdb5481fff820eaa83da68d5490a73496329575b1dcf,95
+main,com.facebook.katana,Facebook,social_media,44a6b6f7c595c8009bbc151179db4d4d90856eda00c3eff2c0d83abf33f5a87c,47
+main,com.netflix.mediaclient,Netflix,social_media,f346ee418f29c8025b64ab42a6368d00ca86c5aa68bdcc97230c3b9167de6999,95
+main,com.spotify.music,Spotify: Music and Podcasts,social_media,de518ca1525d6e45ea1acae18f3911cf1b333403db67fb4996fd9c96a1e85e3c,76
+main,com.mxtech.videoplayer.ad,MX Player: Video Player & OTT,social_media,7b008113c677b4b37cb40da1420fd842410ed8718848f3c14b33366ce03ded2a,37

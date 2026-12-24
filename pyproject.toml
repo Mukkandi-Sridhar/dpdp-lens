@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dpdp-lens"
+version = "0.1.0"
+description = "Evidence-Verified LLM Auditing of Privacy Policies under India's DPDP Act, 2023"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "M. Sridhar" }]
+keywords = ["privacy", "DPDP", "India", "compliance", "LLM", "RAG", "privacy policy"]
+dependencies = [
+  "openai>=1.40",
+  "httpx>=0.27",
+  "beautifulsoup4>=4.12",
+  "rank-bm25>=0.2.2",
+  "pyyaml>=6",
+  "pydantic>=2.6",
+  "numpy>=1.26",
+  "rapidfuzz>=3.6",
+  "python-dotenv>=1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Mukkandi-Sridhar/dpdp-lens"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "openpyxl>=3.1"]
+
+[project.scripts]
+dpdp-lens = "dpdp_lens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dpdp_lens = ["checklists/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

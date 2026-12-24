@@ -1,0 +1,280 @@
+{
+  "policies": 115,
+  "ai_answers": 2415,
+  "ai_verdicts": {
+    "present": 846,
+    "partial": 527,
+    "absent": 1042
+  },
+  "ai_said_met": 1373,
+  "outcome": {
+    "kept": 1242,
+    "quote_off_topic": 99,
+    "no_real_quote": 27,
+    "foreign_only": 5
+  },
+  "rejected_percent": 9.5,
+  "model": "gpt-4o-mini",
+  "checklist": "0.2.1",
+  "final_verdicts": {
+    "N1": {
+      "present": 97,
+      "partial": 12,
+      "unclear": 4,
+      "absent": 2
+    },
+    "N2": {
+      "partial": 67,
+      "present": 43,
+      "unclear": 2,
+      "absent": 3
+    },
+    "N3": {
+      "absent": 12,
+      "present": 52,
+      "partial": 27,
+      "unclear": 24
+    },
+    "N4": {
+      "absent": 34,
+      "present": 10,
+      "partial": 52,
+      "unclear": 19
+    },
+    "N5": {
+      "absent": 110,
+      "present": 4,
+      "unclear": 1
+    },
+    "N6": {
+      "absent": 106,
+      "partial": 4,
+      "present": 5
+    },
+    "R1": {
+      "absent": 44,
+      "partial": 25,
+      "unclear": 9,
+      "present": 37
+    },
+    "R2": {
+      "present": 83,
+      "absent": 22,
+      "unclear": 8,
+      "partial": 2
+    },
+    "R3": {
+      "absent": 24,
+      "present": 67,
+      "partial": 18,
+      "unclear": 6
+    },
+    "R4": {
+      "absent": 106,
+      "present": 7,
+      "unclear": 1,
+      "partial": 1
+    },
+    "R5": {
+      "absent": 72,
+      "partial": 27,
+      "present": 14,
+      "unclear": 2
+    },
+    "G1": {
+      "unclear": 17,
+      "present": 70,
+      "absent": 25,
+      "partial": 3
+    },
+    "G2": {
+      "unclear": 8,
+      "partial": 28,
+      "absent": 18,
+      "present": 61
+    },
+    "D1": {
+      "absent": 17,
+      "partial": 70,
+      "unclear": 8,
+      "present": 20
+    },
+    "D2": {
+      "absent": 94,
+      "unclear": 8,
+      "partial": 8,
+      "present": 5
+    },
+    "D3": {
+      "present": 74,
+      "partial": 35,
+      "unclear": 1,
+      "absent": 5
+    },
+    "D4": {
+      "absent": 11,
+      "present": 62,
+      "partial": 40,
+      "unclear": 2
+    },
+    "C1": {
+      "absent": 70,
+      "present": 18,
+      "partial": 27
+    },
+    "C2": {
+      "absent": 94,
+      "present": 7,
+      "partial": 8,
+      "unclear": 6
+    },
+    "C3": {
+      "absent": 75,
+      "present": 39,
+      "partial": 1
+    },
+    "S1": {
+      "present": 104,
+      "unclear": 8,
+      "absent": 3
+    },
+    "T1": {
+      "unclear": 63,
+      "present": 44,
+      "absent": 8
+    },
+    "T2": {
+      "absent": 103,
+      "present": 11,
+      "partial": 1
+    }
+  },
+  "readiness_by_sector": {
+    "payments": {
+      "n": 12,
+      "mean": 0.39
+    },
+    "lending_investing": {
+      "n": 13,
+      "mean": 0.54
+    },
+    "health": {
+      "n": 14,
+      "mean": 0.459
+    },
+    "education": {
+      "n": 14,
+      "mean": 0.442
+    },
+    "ecommerce": {
+      "n": 11,
+      "mean": 0.464
+    },
+    "food": {
+      "n": 9,
+      "mean": 0.409
+    },
+    "mobility": {
+      "n": 11,
+      "mean": 0.443
+    },
+    "government": {
+      "n": 8,
+      "mean": 0.26
+    },
+    "social_media": {
+      "n": 12,
+      "mean": 0.439
+    },
+    "gaming": {
+      "n": 11,
+      "mean": 0.488
+    }
+  },
+  "by_requirement": {
+    "N1": {
+      "ai_said_met": 113,
+      "kept": 109
+    },
+    "N2": {
+      "ai_said_met": 112,
+      "kept": 110
+    },
+    "N3": {
+      "ai_said_met": 105,
+      "kept": 79
+    },
+    "N4": {
+      "ai_said_met": 82,
+      "kept": 62
+    },
+    "N5": {
+      "ai_said_met": 5,
+      "kept": 4
+    },
+    "N6": {
+      "ai_said_met": 9,
+      "kept": 9
+    },
+    "R1": {
+      "ai_said_met": 72,
+      "kept": 62
+    },
+    "R2": {
+      "ai_said_met": 94,
+      "kept": 85
+    },
+    "R3": {
+      "ai_said_met": 91,
+      "kept": 85
+    },
+    "R4": {
+      "ai_said_met": 9,
+      "kept": 8
+    },
+    "R5": {
+      "ai_said_met": 43,
+      "kept": 41
+    },
+    "G1": {
+      "ai_said_met": 90,
+      "kept": 73
+    },
+    "G2": {
+      "ai_said_met": 97,
+      "kept": 89
+    },
+    "D1": {
+      "ai_said_met": 98,
+      "kept": 90
+    },
+    "D2": {
+      "ai_said_met": 21,
+      "kept": 13
+    },
+    "D3": {
+      "ai_said_met": 110,
+      "kept": 109
+    },
+    "D4": {
+      "ai_said_met": 104,
+      "kept": 102
+    },
+    "C1": {
+      "ai_said_met": 45,
+      "kept": 45
+    },
+    "C2": {
+      "ai_said_met": 21,
+      "kept": 15
+    },
+    "C3": {
+      "ai_said_met": 40,
+      "kept": 40
+    },
+    "T2": {
+      "ai_said_met": 12,
+      "kept": 12
+    }
+  }
+}
