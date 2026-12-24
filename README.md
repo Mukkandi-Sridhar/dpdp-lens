@@ -1,4 +1,4 @@
-# DPDP-Lens
+# DPDP-Lens: open-source DPDP Act privacy policy checker
 
 **Evidence-verified LLM auditing of privacy policies under India's Digital Personal Data Protection (DPDP) Act, 2023**
 
@@ -6,9 +6,25 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
-DPDP-Lens reads a privacy policy and checks it against 23 requirements based on the DPDP Act, 2023 and the DPDP Rules,
-2025. For each requirement a language model gives a verdict and must quote the policy. Ordinary code then checks the quote,
-and a claim without valid evidence is not accepted.
+DPDP-Lens is a Python tool that checks the privacy policy of an app or website against 23 requirements based on India's
+**DPDP Act, 2023** and the **DPDP Rules, 2025**: notice, consent withdrawal, user rights, grievance redressal, data breach,
+retention, security and children's data. A large language model (LLM) gives each verdict and must quote the policy. Ordinary
+code then checks the quote, and a claim without valid evidence is not accepted.
+
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Checklist](docs/CHECKLIST.md) · [Results](docs/RESULTS.md) · [FAQ](#faq)
+
+## Why DPDP-Lens
+
+- **Evidence for every claim:** each `present` or `partial` verdict carries the exact sentence from the policy.
+- **Checks written in code, not another prompt:** a model's quote is matched against the saved page.
+- **Hybrid search (RAG):** BM25 keyword search and embeddings, joined with Reciprocal Rank Fusion.
+- **Reproducible:** page snapshots with SHA-256, saved model answers, and the prompt hash in every record.
+- **Low cost:** auditing 115 policies cost about $0.60 with `gpt-4o-mini`, and a spending limit is built in.
+- **Editable legal checklist:** one YAML file, with the section of the Act or Rules for each statutory item.
+
+For privacy researchers, developers, students and compliance teams who want a first readiness check.
+
+## Three checks on every quote
 
 | Check | What it rejects |
 |---|---|
@@ -67,7 +83,7 @@ is free and gives the same result.
 Each audit also writes a JSON record (verdicts, quotes and where they were found, model, prompt hash, checklist
 version and a SHA-256 of the exact page that was read) and a self-contained HTML report card.
 
-## Install
+## Quick start
 
 ```bash
 git clone https://github.com/Mukkandi-Sridhar/dpdp-lens.git && cd dpdp-lens
@@ -77,7 +93,7 @@ cp .env.example .env   # add your OPENROUTER_API_KEY or OPENAI_API_KEY
 
 Pages built with JavaScript are rendered with a local Chrome/Chromium when needed (`--render auto`).
 
-## Use
+## Command line
 
 ```bash
 # one policy (URL or local .html/.txt)
@@ -100,7 +116,7 @@ per requirement), `--no-embeddings` (BM25 only), `--no-quote-check`, `--no-topic
 `--model gpt-4o`. The default model is `gpt-4o-mini`, and the program stops before its total
 spending passes `DPDP_LENS_BUDGET_USD` (default $2).
 
-## See it work without an API key
+## Demo and tests without an API key
 
 ```bash
 .venv/bin/python scripts/demo.py               # every step on one real policy (sample AI answers, marked as samples)
@@ -111,7 +127,7 @@ spending passes `DPDP_LENS_BUDGET_USD` (default $2).
 These scripts and `run_audit.py` read saved policies, which are not in the repository. First run `scripts/collect_policies.py`,
 then `scripts/scan_corpus.py`. Policies may have changed since our copy, so your numbers can differ.
 
-## The checklist
+## The DPDP checklist
 
 [`src/dpdp_lens/checklists/dpdp.yaml`](src/dpdp_lens/checklists/dpdp.yaml) has 23 items in seven groups:
 notice (N1–N6), rights (R1–R5), grievance (G1–G2), data handling (D1–D4), children (C1–C3), scope (S1) and
@@ -145,6 +161,27 @@ The tests use a fictional policy and a fake model, so they need no API key.
 | [docs/LEGAL_LANDSCAPE.md](docs/LEGAL_LANDSCAPE.md) | DPDP vs GDPR, CCPA and PIPL; rights India lacks; existing tools |
 | [docs/GLOSSARY.md](docs/GLOSSARY.md) | Meaning of every legal, project and AI term |
 | [docs/law/README.md](docs/law/README.md) | Getting the official Act and Rules and verifying the checklist |
+
+## FAQ
+
+**What is the DPDP Act?** The Digital Personal Data Protection Act, 2023 is India's law on personal data. The DPDP Rules,
+2025 add the details. Most duties for companies apply from about 13 May 2027.
+
+**Does it tell me if my company is DPDP compliant?** No. It shows which duties a policy mentions and the text that supports
+each answer. Compliance also depends on what the company does, and needs a lawyer.
+
+**How is it different from asking a chatbot?** A chatbot can misquote a policy, or quote a sentence that proves something
+else. DPDP-Lens looks for each quote in the saved policy and rejects the claim if it fails a check.
+
+**How accurate is it?** Not measured yet. Human labelling is the next step, and the result will be published here.
+
+**Does it check GDPR or CCPA?** No. It only recognises rights written for foreign residents, so that they are not counted for
+users in India.
+
+**Which models can I use?** `gpt-4o-mini` (default) or `gpt-4o`, with an OpenRouter or OpenAI key. For another OpenAI chat
+model, add its price to `PRICES` in `llm.py`.
+
+**Where does the policy text go?** The excerpts are sent to the API provider you choose. Use it on public policies.
 
 ## Data
 

@@ -176,7 +176,7 @@ policies. B0 is only a baseline; these are **not** compliance results.
   those quotes were good ("We'll respond to your request without undue delay"). Fix (checklist 0.2.1): no word list for
   the open questions N1, N2 and D4, and wider lists for R1, R5, D1, D3 and C1. Same saved answers after the fix: 109 kept,
   6 off-topic, 1 quote not found. The lists were tuned on these 10 policies, so this is not a performance figure.
-- **Known errors that pass the checks:** for Sanchar Saathi the AI used a table of usage by language as proof that the
+- **Known errors that pass the checks:** for one government app the AI used a table of usage by language as proof that the
   policy is available in those languages (N6). Only human labels can measure how often this happens.
 - **Method frozen**, then the full run on 115 policies was started. Results go to [RESULTS.md](RESULTS.md).
 - **Not done:** pilot and main labels, baselines B1 and B2 on the main set, accuracy.
@@ -187,4 +187,4 @@ policies. B0 is only a baseline; these are **not** compliance results.
 - **Bug fixed:** the first full run crashed ("deque mutated during iteration") because the speed limiter was not safe for
   several policies at once. `llm.py` now uses a lock, one failed policy no longer loses the others, and a test was added
   (47 pass). The saved answers were reused. The frozen files did not change.
-- **Known wrong answer:** ShareChat T2 was called "partial" from a sentence about the 2011 SPDI Rules, not the DPDP Act.
+- **Known wrong answer:** for one social media app, T2 was called "partial" from a sentence about the 2011 SPDI Rules, not the DPDP Act.
