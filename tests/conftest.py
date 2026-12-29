@@ -8,7 +8,7 @@ from dpdp_lens.checklist import load_checklist
 from dpdp_lens.scope import tag_paragraphs
 from dpdp_lens.segment import segment
 
-FIXTURES = Path(__file__).parent / "fixtures"
+EXAMPLE = Path(__file__).parent.parent / "src" / "dpdp_lens" / "examples" / "example_policy.html"
 
 
 class FakeLLM:
@@ -47,7 +47,7 @@ def checklist():
 
 @pytest.fixture
 def policy_html():
-    return (FIXTURES / "example_policy.html").read_text()
+    return EXAMPLE.read_text(encoding="utf-8")
 
 
 @pytest.fixture

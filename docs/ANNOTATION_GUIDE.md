@@ -12,6 +12,8 @@ seen any tool output for that policy. Never fill a sheet with AI answers.
 3. In the `Labels` tab, choose one verdict per question.
 4. For `present` or `partial`, write the paragraph number and copy the proof sentence exactly.
 5. If you hesitate, choose the best verdict and explain in `Note`. Do not leave a verdict empty.
+6. Run `python scripts/check_labels.py data/labels/pilot` (or `main`). It finds blanks and proof sentences that were not
+   copied exactly. It never changes a sheet and never shows the tool's answers.
 
 ## Verdicts
 
@@ -55,4 +57,4 @@ seen any tool output for that policy. Never fill a sheet with AI answers.
 3. Label the 40 **main** policies.
 4. About two weeks later, label 8 random main policies again without looking at the first labels, to measure
    consistency. If a second person labels some policies, record who labelled which.
-5. Run `python scripts/evaluate.py --labels data/labels/main --keyword --system lens=<results.jsonl>`.
+5. Run `python scripts/final_results.py`. It compares every system with the labels and refuses to run on half of the data.

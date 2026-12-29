@@ -188,3 +188,17 @@ policies. B0 is only a baseline; these are **not** compliance results.
   several policies at once. `llm.py` now uses a lock, one failed policy no longer loses the others, and a test was added
   (47 pass). The saved answers were reused. The frozen files did not change.
 - **Known wrong answer:** for one social media app, T2 was called "partial" from a sentence about the 2011 SPDI Rules, not the DPDP Act.
+
+## 29 December 2026
+
+- **Web page** (`dpdp-lens web`): check a link or a pasted text, test any quote against our checks without AI, and open saved
+  report cards. It runs only on the local computer, refuses requests from other websites, and does not list the 45 policies
+  kept for labelling.
+- **Simple version** (`simple_version/`): the main idea in one small file with sample answers, for explaining the project.
+- **Baselines on the 40 test policies:** B0 (keyword rules) and B2 (our pipeline without checks) are ready. B2 reused the
+  saved AI answers, so it cost nothing. B1 (plain LLM) is written but not run.
+- **For the labels:** `check_labels.py` finds blanks and copying mistakes; `final_results.py` compares all systems and
+  refuses to run until all 40 sheets are complete.
+- **Fixed:** the command line read the spending limit and speed from `.env` too late and used the defaults.
+- 59 tests pass. The frozen method files did not change.
+- **Not done:** labels, accuracy, B1, repeat runs.

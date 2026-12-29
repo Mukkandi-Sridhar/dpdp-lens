@@ -176,6 +176,7 @@ Each item: `id`, `title`, `category`, `kind`, final `verdict`, `model_verdicts` 
 ```bash
 dpdp-lens audit <url-or-file> [--name N] [--out data/reports]
 dpdp-lens batch apps.csv --out data/runs/<run-name>     # CSV: app_id,name,sector,url; resumable
+dpdp-lens web [--port 8010]                             # demo page, only on this computer
 dpdp-lens checklist [--unverified]
 ```
 Options: `--runs`, `--k`, `--model`, `--no-embeddings`, `--no-quote-check`, `--no-topic-check`, `--no-scope-check`,
@@ -186,10 +187,10 @@ their error and the run continues. Running it again skips apps already done.
 
 ## 7. Tests
 
-`tests/` uses a **fictional** policy (`tests/fixtures/example_policy.html`, "Example Bites") and a fake model,
+`tests/` uses a **fictional** policy (`src/dpdp_lens/examples/example_policy.html`, "Example Bites") and a fake model,
 so no key or internet is needed. They cover segmentation, headings, menus, jurisdiction tagging, Indian date
 formats, quote checking (exact, fuzzy, invented, wrongly cited, changed number, added "not"), the topic and scope checks,
-the spending limit, voting, the BM25-only mode,
+the spending limit, the web page, the label checker, the simple version, voting, the BM25-only mode,
 rule items, the keyword baseline and the report outputs.
 
 ```bash

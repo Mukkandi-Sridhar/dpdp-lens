@@ -11,7 +11,7 @@ DPDP-Lens is a Python tool that checks the privacy policy of an app or website a
 retention, security and children's data. A large language model (LLM) gives each verdict and must quote the policy. Ordinary
 code then checks the quote, and a claim without valid evidence is not accepted.
 
-[Quick start](#quick-start) · [How it works](#how-it-works) · [Checklist](docs/CHECKLIST.md) · [Results](docs/RESULTS.md) · [FAQ](#faq)
+[Quick start](#quick-start) · [Web page](#web-page) · [Simple version](simple_version/README.md) · [How it works](#how-it-works) · [Checklist](docs/CHECKLIST.md) · [Results](docs/RESULTS.md) · [FAQ](#faq)
 
 ## Why DPDP-Lens
 
@@ -93,6 +93,19 @@ cp .env.example .env   # add your OPENROUTER_API_KEY or OPENAI_API_KEY
 
 Pages built with JavaScript are rendered with a local Chrome/Chromium when needed (`--render auto`).
 
+## Web page
+
+```bash
+.venv/bin/dpdp-lens web        # then open http://127.0.0.1:8010
+```
+
+- **Check a policy:** paste a link or a text and get the report card. This needs an API key.
+- **Test a quote:** write any quote and see why the code accepts or rejects it. No key and no AI.
+- **Saved reports:** report cards of an earlier run on your computer.
+
+The page runs only on your own computer. To understand the idea first, read the
+[simple version](simple_version/README.md): one small Python file that needs no installation.
+
 ## Command line
 
 ```bash
@@ -122,6 +135,15 @@ spending passes `DPDP_LENS_BUDGET_USD` (default $2).
 .venv/bin/python scripts/demo.py               # every step on one real policy (sample AI answers, marked as samples)
 .venv/bin/python scripts/test_proof_check.py   # are true quotes accepted and false quotes rejected?
 .venv/bin/python scripts/test_search.py        # does the search find the right paragraph?
+```
+
+To measure accuracy after labelling, and to compare with simpler methods:
+
+```bash
+.venv/bin/python scripts/check_labels.py data/labels/pilot   # finds blanks and copying mistakes in the sheets
+.venv/bin/python scripts/run_baselines.py B0                 # keyword rules (B1 = plain AI, needs a key)
+.venv/bin/python scripts/run_audit.py --set main --no-checks --out data/runs/B2_no_checks
+.venv/bin/python scripts/final_results.py                    # runs only when all 40 test sheets are complete
 ```
 
 These scripts and `run_audit.py` read saved policies, which are not in the repository. First run `scripts/collect_policies.py`,

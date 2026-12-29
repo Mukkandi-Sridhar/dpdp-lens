@@ -1,4 +1,4 @@
-"""Command line: dpdp-lens audit | batch | checklist."""
+"""Command line: dpdp-lens audit | batch | web | checklist."""
 
 from __future__ import annotations
 
@@ -11,10 +11,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from .audit import AuditConfig, audit_source
-from .checklist import load_checklist
-from .llm import BudgetExceeded
-from .report import to_html, to_markdown
+load_dotenv()      # read the key, spending limit and speed before llm.py looks at them
+
+from .audit import AuditConfig, audit_source  # noqa: E402
+from .checklist import load_checklist  # noqa: E402
+from .llm import BudgetExceeded  # noqa: E402
+from .report import to_html, to_markdown  # noqa: E402
 
 
 def _slug(text: str) -> str:
@@ -82,6 +84,13 @@ def cmd_batch(args) -> int:
     return 0
 
 
+def cmd_web(args) -> int:
+    """Open the demo web page on this computer."""
+    from .web import serve
+    serve(args.port)
+    return 0
+
+
 def cmd_checklist(args) -> int:
     """Print the requirements and their legal sections."""
     checklist = load_checklist(args.checklist)
@@ -97,7 +106,6 @@ def cmd_checklist(args) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     """Read the command and run it."""
-    load_dotenv()
     p = argparse.ArgumentParser(prog="dpdp-lens", description="DPDP-Lens: Evidence-Verified LLM Auditing of Privacy Policies under India's DPDP Act, 2023.")
     p.add_argument("--checklist", default=None, help="checklist YAML (default: the one in the package)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -126,6 +134,10 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("csv")
     common(b)
     b.set_defaults(fn=cmd_batch)
+
+    w = sub.add_parser("web", help="open the demo web page on this computer")
+    w.add_argument("--port", type=int, default=8010)
+    w.set_defaults(fn=cmd_web)
 
     c = sub.add_parser("checklist", help="print the checklist")
     c.add_argument("--unverified", action="store_true", help="list legal references not yet checked")

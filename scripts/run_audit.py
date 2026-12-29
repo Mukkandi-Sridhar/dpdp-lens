@@ -8,6 +8,8 @@ It reads the saved copies in data/snapshots, not the live websites, so every run
 are skipped, so a stopped run can be continued. The program stops before the spending limit is passed (see llm.py).
 
 Run: python scripts/run_audit.py --set dev --out data/runs/dev
+     python scripts/run_audit.py --set main --no-checks --out data/runs/B2_no_checks     (baseline B2)
+     python scripts/run_audit.py --set main --runs 3 --out data/runs/main_3_runs         (are the answers stable?)
 """
 from __future__ import annotations
 
@@ -21,7 +23,7 @@ from dotenv import load_dotenv
 
 load_dotenv()      # read the key and settings before llm.py looks at them
 
-from dpdp_lens.audit import audit_paragraphs  # noqa: E402
+from dpdp_lens.audit import AuditConfig, audit_paragraphs  # noqa: E402
 from dpdp_lens.llm import LLM, BudgetExceeded  # noqa: E402
 from dpdp_lens.report import to_html  # noqa: E402
 from dpdp_lens.segment import segment  # noqa: E402
@@ -57,7 +59,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", choices=["dev", "main", "all"], required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--runs", type=int, default=1, help="ask every question this many times and vote")
+    ap.add_argument("--no-checks", action="store_true", help="believe the AI: no quote, topic or scope check")
     args = ap.parse_args()
+    checks = not args.no_checks
+    config = AuditConfig(runs=args.runs, quote_check=checks, topic_check=checks, scope_check=checks)
 
     llm = LLM()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -67,7 +73,7 @@ def main() -> None:
     def audit(app: dict) -> dict:
         """Audit one saved policy."""
         page = (DATA / "snapshots" / f"{app['sha256']}.html").read_text(encoding="utf-8", errors="replace")
-        result = audit_paragraphs(segment(page, "html"), llm, source=app["url"])
+        result = audit_paragraphs(segment(page, "html"), llm, config=config, source=app["url"])
         (args.out / f"{app['app_id']}.html").write_text(to_html(result), encoding="utf-8")
         return {"app_id": app["app_id"], "name": app["name"], "sector": app["sector"], "status": "ok",
                   "snapshot": app["sha256"], "summary": result.summary(), "result": result.to_dict()}
