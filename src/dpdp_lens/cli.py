@@ -1,4 +1,4 @@
-"""Command line: dpdp-lens audit | batch | web | checklist."""
+"""Command line: dpdp-lens audit | quick | batch | web | checklist."""
 
 from __future__ import annotations
 
@@ -13,9 +13,11 @@ from dotenv import load_dotenv
 
 load_dotenv()      # read the key, spending limit and speed before llm.py looks at them
 
-from .audit import AuditConfig, audit_source  # noqa: E402
+from .audit import AuditConfig, audit_paragraphs  # noqa: E402
 from .checklist import load_checklist  # noqa: E402
+from .intake import explain, open_policy  # noqa: E402
 from .llm import BudgetExceeded  # noqa: E402
+from .quick import NOTE, quick_check, status  # noqa: E402
 from .report import to_html, to_markdown  # noqa: E402
 
 
@@ -40,8 +42,8 @@ def _config(args) -> AuditConfig:
 def cmd_audit(args) -> int:
     """Audit one policy and save the report card."""
     checklist = load_checklist(args.checklist)
-    result = audit_source(args.source, _llm(args), checklist, _config(args), snapshot_dir=args.snapshots,
-                          render=args.render)
+    snapshot, paragraphs = open_policy(args.source, args.snapshots, args.render)
+    result = audit_paragraphs(paragraphs, _llm(args), checklist, _config(args), snapshot=snapshot, source=args.source)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     name = args.name or _slug(args.source.split("//")[-1])
@@ -50,6 +52,15 @@ def cmd_audit(args) -> int:
     (out / f"{name}.html").write_text(to_html(result))
     print(to_markdown(result))
     print(f"\nSaved {out / name}.json/.md/.html · LLM: {result.llm_stats}", file=sys.stderr)
+    return 0
+
+
+def cmd_quick(args) -> int:
+    """Look for the words of each requirement, without AI."""
+    snapshot, paragraphs = open_policy(args.source, args.snapshots, args.render)
+    for item in quick_check(paragraphs, load_checklist(args.checklist), snapshot):
+        print(f"{item.id:3} {item.title:50} {status(item):25} {item.sentence[:110]}")
+    print(f"\n{NOTE}")
     return 0
 
 
@@ -63,15 +74,17 @@ def cmd_batch(args) -> int:
     done = set()
     if results_path.exists():
         done = {json.loads(line)["app_id"] for line in results_path.read_text().splitlines() if line.strip()}
-    with open(args.csv, newline="", encoding="utf-8") as f:
+    with open(args.csv, newline="", encoding="utf-8-sig") as f:      # -sig: Excel adds an invisible mark at the start
         apps = list(csv.DictReader(f))
+    if not apps or not {"app_id", "url"} <= apps[0].keys():
+        raise ValueError(f"{args.csv} needs at least one row and the columns app_id and url.")
     for row in apps:
         if row["app_id"] in done:
             continue
         record = {"app_id": row["app_id"], "name": row.get("name"), "sector": row.get("sector"), "url": row["url"]}
         try:
-            result = audit_source(row["url"], llm, checklist, _config(args), snapshot_dir=args.snapshots,
-                                  render=args.render)
+            snapshot, paragraphs = open_policy(row["url"], args.snapshots, args.render)
+            result = audit_paragraphs(paragraphs, llm, checklist, _config(args), snapshot=snapshot, source=row["url"])
             record.update(status="ok", summary=result.summary(), result=result.to_dict())
             (out / f"{_slug(row['app_id'])}.html").write_text(to_html(result))
         except BudgetExceeded:
@@ -130,6 +143,12 @@ def main(argv: list[str] | None = None) -> int:
     common(a)
     a.set_defaults(fn=cmd_audit)
 
+    q = sub.add_parser("quick", help="look for the words of each requirement, without AI or a key")
+    q.add_argument("source")
+    q.add_argument("--snapshots", default="data/snapshots")
+    q.add_argument("--render", choices=["auto", "always", "never"], default="auto")
+    q.set_defaults(fn=cmd_quick)
+
     b = sub.add_parser("batch", help="audit every app in a CSV")
     b.add_argument("csv")
     common(b)
@@ -147,7 +166,14 @@ def main(argv: list[str] | None = None) -> int:
     if getattr(args, "model", "x") is None:
         from .llm import DEFAULT_MODEL
         args.model = DEFAULT_MODEL
-    return args.fn(args)
+    try:
+        return args.fn(args)
+    except KeyboardInterrupt:
+        print("Stopped.", file=sys.stderr)
+        return 130
+    except Exception as error:
+        print(f"Error: {explain(error)}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

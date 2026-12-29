@@ -115,18 +115,50 @@ def _raw_blocks_html(html: str) -> list[tuple[list[str], str]]:
     return out
 
 
+SENTENCE_END = (".", ",", ";", ":", "!", "?", "\u0964")      # the last one is the Hindi full stop
+
+
+def _text_blocks(text: str) -> list[str]:
+    """Cut a plain text into blocks. Normally an empty line separates them. Text copied from a web page or a PDF often
+    has only single line breaks; then a new block starts after a finished sentence or around a short title line."""
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    blocks = [b for b in re.split(r"\n\s*\n", text) if b.strip()]
+    lines = [line.strip() for line in text.split("\n") if line.strip()]
+    if len(blocks) > len(lines) / 12:
+        return blocks
+    longest = max((len(line) for line in lines), default=0)
+    out: list[str] = []
+    previous = ""
+    for line in lines:
+        finished = previous.endswith((".", ":", ";", "!", "?", "\u0964"))
+        # A line much shorter than the others, without a full stop, is a title and not the middle of a sentence.
+        after_title = bool(previous) and not finished and len(previous) < min(60, longest * 0.6)
+        if not out or finished or (after_title and not line[0].islower()):
+            out.append(line)
+        else:
+            out[-1] += " " + line
+        previous = line
+    return out
+
+
 def _raw_blocks_text(text: str) -> list[tuple[list[str], str]]:
-    """The same for a plain text file, where an empty line separates blocks."""
+    """The same for a plain text. A short line without a full stop is the heading of the text below it."""
     out: list[tuple[list[str], str]] = []
     heading: list[str] = []
-    for block in re.split(r"\n\s*\n", text):
-        block = _clean(block)
+    waiting = ""            # a possible heading that has no text below it yet
+    for block in map(_clean, _text_blocks(text)):
         if not block:
             continue
-        if len(block) < 80 and not block.endswith((".", ",", ";")) and "\n" not in block:
-            heading = [block]
+        if len(block) < 80 and not block.endswith(SENTENCE_END):
+            if waiting:
+                out.append((list(heading), waiting))      # two short lines in a row: keep the first one as text
+            waiting = block
             continue
+        if waiting:
+            heading, waiting = [waiting], ""
         out.append((list(heading), block))
+    if waiting:
+        out.append((list(heading), waiting))
     return out
 
 

@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 import pytest
 from openpyxl import Workbook
 
+from dpdp_lens.segment import segment
 from dpdp_lens.web import EXAMPLE, SAMPLES, Handler, quote_page
 
 ROOT = Path(__file__).parent.parent
@@ -21,6 +22,11 @@ def load(path):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def policy_text():
+    """The example policy as pasted text."""
+    return "\n\n".join(p.text for p in segment(EXAMPLE.read_text(encoding="utf-8")))
 
 
 @pytest.fixture
@@ -53,18 +59,23 @@ def test_sample_quotes_give_the_expected_answer(sample, answer):
     assert f"<b>{answer}.</b>" in quote_page(sample[1], sample[2])
 
 
+def test_one_word_is_not_proof():
+    assert "<b>Rejected.</b>" in quote_page("N1", "data")
+
+
 def test_text_from_the_visitor_is_not_run_as_code():
     assert "<script>" not in quote_page("D3", "</textarea><script>alert(1)</script>")
 
 
 def test_pasted_policy_gives_a_report_card(ask):
-    status, body = ask("POST", "/audit", {"text": "We collect your name and phone number.\n\n" * 20})
+    status, body = ask("POST", "/audit", {"text": policy_text()})
     assert status == 200 and "DPDP-Lens report card" in body
 
 
 def test_only_web_addresses_are_accepted(ask):
-    status, body = ask("POST", "/audit", {"url": str(EXAMPLE)})
-    assert status == 400 and "must start with http" in body
+    for url in (f"file://{EXAMPLE}", "http://[bad"):
+        status, body = ask("POST", "/audit", {"url": url})
+        assert status == 400 and "must start with http" in body
 
 
 def test_reports_kept_for_labelling_are_hidden(ask):
@@ -104,3 +115,8 @@ def test_simple_version(capsys):
     load(ROOT / "simple_version" / "simple_check.py").main()
     answers = [line for line in capsys.readouterr().out.splitlines() if line.startswith("Final answer")]
     assert ["PRESENT" in a for a in answers] == [True, False, False, False]
+
+
+def test_quick_check_page_needs_no_ai(ask):
+    status, body = ask("POST", "/audit", {"text": policy_text(), "mode": "quick"})
+    assert status == 200 and "not a verdict" in body and "words not found" in body

@@ -53,7 +53,7 @@ This document explains the code, file by file, so anyone can understand, check o
 ## 3. Each step in detail
 
 ### 3.1 Fetch and snapshot (`fetch.py`, `render.py`)
-- Accepts an `http(s)` URL or a local `.html` / `.htm` / `.txt` file. PDF policies are not supported yet.
+- Accepts an `http(s)` URL or a local `.html`, `.txt` or `.pdf` file. PDFs need real text; scans are refused.
 - Saves the exact bytes as `data/snapshots/<sha256>.html` plus a `.json` sidecar: source, final URL, HTTP
   status, time, SHA-256 and whether the page was rendered. The SHA-256 goes into every result, so anyone can
   prove which version of the policy was audited.
@@ -176,6 +176,7 @@ Each item: `id`, `title`, `category`, `kind`, final `verdict`, `model_verdicts` 
 ```bash
 dpdp-lens audit <url-or-file> [--name N] [--out data/reports]
 dpdp-lens batch apps.csv --out data/runs/<run-name>     # CSV: app_id,name,sector,url; resumable
+dpdp-lens quick <url-or-file>                           # words only, no AI and no key
 dpdp-lens web [--port 8010]                             # demo page, only on this computer
 dpdp-lens checklist [--unverified]
 ```
@@ -190,7 +191,7 @@ their error and the run continues. Running it again skips apps already done.
 `tests/` uses a **fictional** policy (`src/dpdp_lens/examples/example_policy.html`, "Example Bites") and a fake model,
 so no key or internet is needed. They cover segmentation, headings, menus, jurisdiction tagging, Indian date
 formats, quote checking (exact, fuzzy, invented, wrongly cited, changed number, added "not"), the topic and scope checks,
-the spending limit, the web page, the label checker, the simple version, voting, the BM25-only mode,
+the spending limit, the web page, difficult inputs (encodings, PDFs, broken websites), the label checker, the simple version, voting, the BM25-only mode,
 rule items, the keyword baseline and the report outputs.
 
 ```bash
@@ -205,4 +206,4 @@ rule items, the keyword baseline and the report outputs.
 | add a jurisdiction | `_MARKERS` in `scope.py` |
 | use another model | `--model` (any OpenAI chat model with JSON mode) |
 | add a baseline | a function in `baselines.py` returning `{requirement_id: verdict}` |
-| support PDF policies | `fetch.py` (convert PDF to text, then `segment(..., "text")`) |
+| refuse or accept other kinds of text | `check_text` in `intake.py` |

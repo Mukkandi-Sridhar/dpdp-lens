@@ -7,6 +7,10 @@ import html
 from .audit import AuditResult
 
 ICON = {"present": "✅", "partial": "🟡", "absent": "❌", "not_applicable": "➖", "unclear": "❔"}
+# The reasons behind a verdict, in plain words.
+FLAGS = {"unverified_evidence": "proof not found in the policy", "off_topic_evidence": "proof is about another topic",
+         "some_quotes_not_found": "one quote not found", "foreign_scope_only": "only for people in other countries",
+         "model_says_foreign_only": "AI: only for people in other countries", "unstable": "answers changed when asked again"}
 DISCLAIMER = ("Automated readiness check of the policy TEXT only, not legal advice and not an "
               "assessment of the company's actual practices. Most DPDP Rules notice duties apply "
               "from about 13 May 2027. Section references were checked against the Gazette text by a "
@@ -47,7 +51,7 @@ def to_html(r: AuditResult) -> str:
     rows = []
     for i in r.items:
         quotes = "".join(f"<blockquote>{html.escape(q)}</blockquote>" for q in _evidence(i)[:3])
-        flags = "".join(f'<span class="flag">{html.escape(f)}</span>' for f in i.flags)
+        flags = "".join(f'<span class="flag">{html.escape(FLAGS.get(f, f))}</span>' for f in i.flags)
         rows.append(
             f'<tr class="v-{i.verdict}"><td class="icon">{ICON.get(i.verdict, "")}</td>'
             f"<td><b>{i.id}</b></td><td>{html.escape(i.title)}<div class='why'>{html.escape(i.rationale)}</div></td>"
@@ -64,7 +68,8 @@ table{{border-collapse:collapse;width:100%;margin-top:1rem}} td{{border-top:1px 
 td.icon{{font-size:1.2rem;width:2rem}} .why{{color:#666;font-size:.85rem}}
 blockquote{{margin:.2rem 0;padding:.3rem .6rem;background:#f6f6f2;border-left:3px solid #999;font-size:.85rem}}
 .flag{{display:inline-block;margin-left:.4rem;padding:0 .4rem;border-radius:4px;background:#fde8e8;color:#8a1c1c;font-size:.75rem}}
-.note{{color:#666;font-size:.8rem;margin-top:1.5rem}}
+.note{{color:#666;font-size:.8rem;margin-top:1.5rem}} td,blockquote{{overflow-wrap:anywhere}}
+@media(max-width:700px){{table,tbody,tr,td{{display:block}} td{{border:0;padding:.15rem 0}} tr{{border-top:1px solid #ccc;padding:.6rem 0}} td.icon{{float:left}}}}
 </style></head><body>
 <h1>DPDP-Lens report card</h1>
 <div class="meta">{html.escape(r.final_url or r.source)}<br>

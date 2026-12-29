@@ -1,7 +1,7 @@
 """The demo web page. It runs only on your own computer (127.0.0.1). Start it with: dpdp-lens web
 
 It has three parts:
-  /        paste a link or a policy text and get the report card (needs an API key)
+  /        paste a link or a policy text; check it with AI (needs an API key) or without AI
   /quote   write any quote and see how our code checks it (no key, no AI)
   /saved   report cards of an earlier run, if there are any on this computer
 
@@ -12,31 +12,35 @@ from __future__ import annotations
 import csv
 import html
 import json
+import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from .audit import audit_paragraphs, audit_source
+from .audit import audit_paragraphs
 from .checklist import load_checklist
-from .llm import LLM, BudgetExceeded
+from .fetch import Snapshot
+from .intake import explain, open_policy, open_text
+from .llm import LLM
+from .quick import NOTE, quick_check, to_table
 from .report import to_html
 from .scope import tag_paragraphs
-from .segment import segment
+from .segment import Paragraph, segment
 from .verify import check
 
 EXAMPLE = Path(__file__).parent / "examples" / "example_policy.html"
-MAX_POST = 1_000_000        # bytes; the longest policy we collected is far shorter
-MIN_TEXT = 500              # letters; less than this is not a full policy
+MAX_POST = 3_000_000        # bytes; the longest policy we collected is far shorter
 
 STYLE = """body{font:16px/1.55 system-ui,sans-serif;color:#1d1d1f;background:#fff;max-width:860px;margin:2rem auto;padding:0 1rem}
 nav a{margin-right:1.2rem} h1{font-size:1.5rem;margin:1rem 0 .3rem} h2{font-size:1.1rem;margin-top:1.6rem}
 label{display:block;font-weight:600;margin-top:1rem} input,select,textarea{font:inherit;width:100%;padding:.5rem;border:1px solid #888;border-radius:4px;box-sizing:border-box}
 button{font:inherit;margin-top:1rem;padding:.5rem 1.2rem;background:#1a4f8b;color:#fff;border:0;border-radius:4px;cursor:pointer} button:disabled{background:#777}
-table{border-collapse:collapse;width:100%} td,th{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}
+button.second{background:#fff;color:#1a4f8b;border:1px solid #1a4f8b}
+table{border-collapse:collapse;width:100%} td{overflow-wrap:anywhere} td,th{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}
 .box{border:1px solid #999;border-radius:4px;padding:.2rem 1rem;margin-top:1.2rem} .muted{color:#555;font-size:.9rem}"""
 
 # Why an answer was not accepted, in plain words.
-REASONS = {"unverified_evidence": "This quote is not in the policy, or a number or a word like “not” is different.",
+REASONS = {"unverified_evidence": "This quote is not in the policy, or it is only one word, or a number or a word like “not” is different.",
            "off_topic_evidence": "The sentence is real, but it is about another topic.",
            "foreign_scope_only": "The sentence is real, but it gives the right only to people in another country."}
 
@@ -61,13 +65,17 @@ def home_page(error: str = "", url: str = "", text: str = "") -> str:
     message = f'<div class="box" role="alert"><p><b>Not done.</b> {html.escape(error)}</p></div>' if error else ""
     return page("Check a privacy policy", f"""
 <p>DPDP-Lens reads a privacy policy and checks 23 points based on India's DPDP Act, 2023.</p>{message}
-<form method="post" action="/audit" onsubmit="this.b.disabled=true;this.b.textContent='Reading the policy, please wait…'">
+<form method="post" action="/audit" onsubmit="document.getElementById('wait').hidden=false">
 <label for="url">Link to the privacy policy</label>
-<input id="url" name="url" type="url" placeholder="https://example.com/privacy" value="{html.escape(url)}">
+<input id="url" name="url" type="text" inputmode="url" placeholder="https://example.com/privacy" value="{html.escape(url)}">
 <label for="text">Or paste the text of the policy</label>
 <textarea id="text" name="text" rows="8">{html.escape(text)}</textarea>
-<button name="b">Check</button></form>
-<p class="muted">Parts of the policy are sent to the AI service. The result is a readiness check of the text. It can be
+<button name="mode" value="ai">Check with AI</button>
+<button class="second" name="mode" value="quick">Quick check without AI</button>
+<p id="wait" role="status" hidden>Reading the policy, please wait. The AI check can take a few minutes.</p></form>
+<script>addEventListener("pageshow",()=>document.getElementById("wait").hidden=true)</script>
+<p class="muted">The quick check looks for words, needs no key, and sends nothing to an AI service. For the AI check,
+parts of the policy are sent to the AI service. The result is a readiness check of the text. It can be
 wrong, its accuracy has not been measured, and it is not legal advice.</p>""")
 
 
@@ -123,28 +131,35 @@ these answers. Policies chosen for human labelling are not listed.</p>
 <table><tr><th>App</th><th>Sector</th></tr>{rows}</table>""")
 
 
-def run_audit(url: str, text: str, make_llm=LLM) -> str:
-    """Audit a link or a pasted text and return the report card."""
-    if url:
-        # audit_source also opens files, so accept only web addresses here.
-        if urlsplit(url).scheme not in ("http", "https"):
-            raise ValueError("The link must start with http:// or https://")
-        return to_html(audit_source(url, make_llm()))
-    if len(text.strip()) < MIN_TEXT:
-        raise ValueError(f"Give a link, or paste the full policy (at least {MIN_TEXT} letters).")
-    return to_html(audit_paragraphs(segment(text, "text"), make_llm(), source="Pasted text"))
+def open_form(url: str, text: str, folder: str) -> tuple[Snapshot | None, list[Paragraph], str]:
+    """Open the link or the pasted text of the form. Returns the saved page, its paragraphs and a name to show."""
+    if not url:
+        if not text:
+            raise ValueError("Give a link, or paste the text of the policy.")
+        return None, open_text(text), "Pasted text"
+    if "://" not in url:
+        url = f"https://{url}"
+    # open_policy also opens files, so accept only web addresses here.
+    try:
+        good = urlsplit(url).scheme in ("http", "https")
+    except ValueError:
+        good = False
+    if not good:
+        raise ValueError("This is not a web link. It must start with http:// or https://")
+    snapshot, paragraphs = open_policy(url, folder)
+    return snapshot, paragraphs, url
 
 
-def explain(error: Exception) -> str:
-    """Turn an error into a sentence that a visitor can act on."""
-    name = type(error).__name__
-    if name == "AuthenticationError":
-        return "The API key was refused. It may have expired. Put a new key in the .env file and start the page again."
-    if name == "OpenAIError":
-        return "There is no API key. Add one to the .env file. “Test a quote” works without a key."
-    if isinstance(error, (BudgetExceeded, ValueError)):
-        return str(error)
-    return f"The policy could not be checked ({name}). Try to paste the text instead of the link."
+def run_check(form: dict, data: Path, make_llm=LLM) -> str:
+    """Check the policy of the form, with AI or without, and return the result page."""
+    snapshot, paragraphs, name = open_form(form.get("url", ""), form.get("text", ""), str(data / "snapshots"))
+    if form.get("mode") == "quick":
+        items = quick_check(paragraphs, snapshot=snapshot)
+        found = sum(i.found and not i.foreign_only for i in items)
+        return page("Quick check", f'<p class="muted">{html.escape(name)}</p><div class="box"><p>{NOTE}</p></div>'
+                    f"<p>Words found for <b>{found} of {len(items)}</b> points.</p>{to_table(items)}")
+    card = to_html(audit_paragraphs(paragraphs, make_llm(), snapshot=snapshot, source=name))
+    return card.replace("<body>", '<body><p><a href="/">Check another policy</a></p>', 1)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -197,11 +212,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(quote_page(form.get("rid", ""), form.get("quote", "")))
         if self.path != "/audit":
             return self._send(page("Page not found", ""), 404)
-        url, text = form.get("url", ""), form.get("text", "")
         try:
-            self._send(run_audit(url, text, type(self).make_llm))
+            answer, code = run_check(form, self.data, type(self).make_llm), 200
         except Exception as error:      # show the reason on the page instead of a broken connection
-            self._send(home_page(explain(error), url, text), 400)
+            answer, code = home_page(explain(error), form.get("url", ""), form.get("text", "")), 400
+        try:
+            self._send(answer, code)
+        except (BrokenPipeError, ConnectionResetError):
+            pass                        # the visitor closed the page while waiting
 
     def log_message(self, *args) -> None:
         """Do not print every request; links and texts stay private."""
@@ -209,7 +227,10 @@ class Handler(BaseHTTPRequestHandler):
 
 def serve(port: int = 8010) -> None:
     """Start the page. It cannot be reached from other computers."""
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    except OSError:
+        sys.exit(f"Port {port} is in use. Try: dpdp-lens web --port {port + 1}")
     print(f"DPDP-Lens is open at http://127.0.0.1:{port}   (stop with Ctrl+C)", flush=True)
     try:
         server.serve_forever()

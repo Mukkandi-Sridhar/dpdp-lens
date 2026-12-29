@@ -65,7 +65,7 @@ class LLM:
         self._client = client
         self.budget = budget
         Path(cache_path).parent.mkdir(parents=True, exist_ok=True)
-        self._db = sqlite3.connect(str(cache_path), check_same_thread=False)
+        self._db = sqlite3.connect(str(cache_path), check_same_thread=False, timeout=30)
         self._db.execute("CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, value TEXT, created REAL)")
         self._db.execute("CREATE TABLE IF NOT EXISTS spending (time REAL, model TEXT, dollars REAL)")
         self._lock = threading.Lock()
@@ -168,6 +168,8 @@ class LLM:
             seed=run,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         ))
+        if not resp.choices:                        # OpenRouter reports some failures this way
+            raise RuntimeError("The AI service sent an empty answer. Try again.")
         self.stats["calls"] += 1
         if resp.usage:
             self.stats["prompt_tokens"] += resp.usage.prompt_tokens

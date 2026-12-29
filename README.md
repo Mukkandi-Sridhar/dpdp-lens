@@ -99,7 +99,8 @@ Pages built with JavaScript are rendered with a local Chrome/Chromium when neede
 .venv/bin/dpdp-lens web        # then open http://127.0.0.1:8010
 ```
 
-- **Check a policy:** paste a link or a text and get the report card. This needs an API key.
+- **Check with AI:** paste a link or a text and get the report card. This needs an API key.
+- **Quick check without AI:** shows the sentences that contain the words of each requirement. No key; it gives no verdicts.
 - **Test a quote:** write any quote and see why the code accepts or rejects it. No key and no AI.
 - **Saved reports:** report cards of an earlier run on your computer.
 
@@ -109,7 +110,10 @@ The page runs only on your own computer. To understand the idea first, read the
 ## Command line
 
 ```bash
-# one policy (URL or local .html/.txt)
+# look for the words of each requirement, without AI or a key
+.venv/bin/dpdp-lens quick https://example.com/privacy-policy
+
+# one policy with AI (URL or local .html/.txt/.pdf)
 .venv/bin/dpdp-lens audit https://example.com/privacy-policy --name example
 
 # many apps: CSV with columns app_id,name,sector,url  (resumable)
@@ -199,6 +203,9 @@ else. DPDP-Lens looks for each quote in the saved policy and rejects the claim i
 
 **Does it check GDPR or CCPA?** No. It only recognises rights written for foreign residents, so that they are not counted for
 users in India.
+
+**Which policies can it read?** English policies as web pages, PDFs with real text, text files or pasted text. It refuses scanned
+PDFs, other languages and pages with too little text, and says why.
 
 **Which models can I use?** `gpt-4o-mini` (default) or `gpt-4o`, with an OpenRouter or OpenAI key. For another OpenAI chat
 model, add its price to `PRICES` in `llm.py`.

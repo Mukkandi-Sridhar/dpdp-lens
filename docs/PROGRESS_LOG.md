@@ -200,5 +200,18 @@ policies. B0 is only a baseline; these are **not** compliance results.
 - **For the labels:** `check_labels.py` finds blanks and copying mistakes; `final_results.py` compares all systems and
   refuses to run until all 40 sheets are complete.
 - **Fixed:** the command line read the spending limit and speed from `.env` too late and used the defaults.
-- 59 tests pass. The frozen method files did not change.
+- 59 tests passed at this point, and the frozen method files had not changed.
 - **Not done:** labels, accuracy, B1, repeat runs.
+
+**Later the same day: difficult inputs**
+
+- **Tried to break the program** with odd files, links and AI answers. Fixed: pasted text with single line breaks lost its
+  headings; short lines in text files could disappear; pages in older encodings turned "don't" into broken letters; errors
+  showed program messages instead of plain words.
+- **New:** PDF policies (`fetch.py`), clear refusals for scans, other languages and pages that are not policies (`intake.py`),
+  and a quick check without AI (`dpdp-lens quick`, `quick.py`). The quick check gives no verdicts.
+- **Change to the frozen method, made before any label exists:** one word alone, such as "data" or "5", is no longer accepted
+  as proof (`MIN_WORDS` in `verify.py`). All 115 policies were run again from the saved answers: 0 of 2,645 verdicts changed.
+  `data/frozen_method.txt` has the new fingerprint.
+- The new code reads all 121 saved policies, and the text of each is the same as before.
+- 93 tests pass.

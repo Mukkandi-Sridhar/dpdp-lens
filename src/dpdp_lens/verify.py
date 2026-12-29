@@ -2,7 +2,7 @@
 
 1. Quote check: every quote must really be in the policy, either exactly (ignoring
    spaces, capitals and punctuation) or at least 95% similar for quotes of 25+
-   letters. A similar quote must also have the same numbers and negative words, so
+   letters. One word alone is never proof. A similar quote must also have the same numbers and negative words, so
    "will not share" can never pass as "will share". If the AI says "present" or
    "partial" without one valid quote, the verdict becomes "unclear".
 2. Topic check: the quote must contain a word that belongs to the requirement. For
@@ -27,6 +27,7 @@ from .segment import Paragraph
 
 FUZZY_MIN = 95
 FUZZY_MIN_LEN = 25
+MIN_WORDS = 2       # one word, such as "data", is in every policy and proves nothing
 
 # Small words that change the meaning. A quote may contain a typing slip, but it may not add, drop or swap these.
 MEANING_WORDS = {"not", "no", "never", "cannot", "without", "nor", "neither", "none", "unless", "except", "only", "t"}
@@ -81,7 +82,7 @@ def same_meaning_words(quote: str, text: str) -> bool:
 def locate_quote(quote: str, paragraphs: list[Paragraph], cited_id: str | None = None) -> CheckedEvidence:
     """Look for a quote in the policy: first an exact match, then a nearly exact one."""
     q = normalise(quote)
-    if not q:
+    if len(q.split()) < MIN_WORDS:
         return CheckedEvidence(None, quote, "not_found", 0.0)
     ordered = sorted(paragraphs, key=lambda p: p.id != cited_id)   # cited paragraph first
     # Try 1: the exact words.

@@ -149,7 +149,7 @@ def test_summary_and_reports(result):
     assert 0 < s["readiness_score"] < 1
     md, page = to_markdown(result), to_html(result)
     assert "Grievance Officer" in md and "not legal advice" in md
-    assert "<table>" in page and "foreign_scope_only" in page
+    assert "<table>" in page and "only for people in other countries" in page
 
 
 def test_stability_vote_marks_disagreement_unclear(checklist, policy_html, fake_llm):
