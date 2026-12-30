@@ -36,7 +36,7 @@ nav a{margin-right:1.2rem} h1{font-size:1.5rem;margin:1rem 0 .3rem} h2{font-size
 label{display:block;font-weight:600;margin-top:1rem} input,select,textarea{font:inherit;width:100%;padding:.5rem;border:1px solid #888;border-radius:4px;box-sizing:border-box}
 button{font:inherit;margin-top:1rem;padding:.5rem 1.2rem;background:#1a4f8b;color:#fff;border:0;border-radius:4px;cursor:pointer} button:disabled{background:#777}
 button.second{background:#fff;color:#1a4f8b;border:1px solid #1a4f8b}
-table{border-collapse:collapse;width:100%} td{overflow-wrap:anywhere} td,th{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%} td{overflow-wrap:anywhere} td:first-child{overflow-wrap:break-word} td,th{border:1px solid #ccc;padding:.4rem .6rem;text-align:left;vertical-align:top}
 .box{border:1px solid #999;border-radius:4px;padding:.2rem 1rem;margin-top:1.2rem} .muted{color:#555;font-size:.9rem}"""
 
 # Why an answer was not accepted, in plain words.

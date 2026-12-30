@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dpdp-lens"
-version = "0.1.0"
+version = "0.2.0"
 description = "Evidence-Verified LLM Auditing of Privacy Policies under India's DPDP Act, 2023"
 readme = "README.md"
 license = "Apache-2.0"
@@ -26,6 +26,7 @@ dependencies = [
 
 [project.urls]
 Repository = "https://github.com/Mukkandi-Sridhar/dpdp-lens"
+Changelog = "https://github.com/Mukkandi-Sridhar/dpdp-lens/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "openpyxl>=3.1"]

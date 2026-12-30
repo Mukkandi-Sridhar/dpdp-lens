@@ -13,6 +13,18 @@ code then checks the quote, and a claim without valid evidence is not accepted.
 
 [Quick start](#quick-start) · [Web page](#web-page) · [Simple version](simple_version/README.md) · [How it works](#how-it-works) · [Checklist](docs/CHECKLIST.md) · [Results](docs/RESULTS.md) · [FAQ](#faq)
 
+## Try it in two minutes, without a key
+
+```bash
+git clone https://github.com/Mukkandi-Sridhar/dpdp-lens.git && cd dpdp-lens
+python3 -m venv .venv && .venv/bin/pip install -e .
+.venv/bin/dpdp-lens web        # then open http://127.0.0.1:8010 and choose "Test a quote"
+```
+
+![A quote that says 7 days is rejected, because the policy says 30 days](docs/images/test-a-quote.png)
+
+The policy says 30 days. A quote that says 7 days is rejected by code, not by another AI.
+
 ## Why DPDP-Lens
 
 - **Evidence for every claim:** each `present` or `partial` verdict carries the exact sentence from the policy.
@@ -85,9 +97,11 @@ version and a SHA-256 of the exact page that was read) and a self-contained HTML
 
 ## Quick start
 
+For AI audits you need an API key and Python 3.11 or newer.
+
 ```bash
 git clone https://github.com/Mukkandi-Sridhar/dpdp-lens.git && cd dpdp-lens
-python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"   # [dev] adds the tests and label tools
 cp .env.example .env   # add your OPENROUTER_API_KEY or OPENAI_API_KEY
 ```
 
@@ -225,7 +239,8 @@ privacy policies against Sections 1 to 7 of the DPDP Act. See [docs/METHODOLOGY.
 ## Contributing and citing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections to the legal checklist are especially welcome. To cite the project, use
-[CITATION.cff](CITATION.cff).
+[CITATION.cff](CITATION.cff). Changes are listed in [CHANGELOG.md](CHANGELOG.md). For security problems, see
+[SECURITY.md](SECURITY.md).
 
 ## Licence
 

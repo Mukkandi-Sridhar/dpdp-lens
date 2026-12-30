@@ -1,0 +1,16 @@
+name: Wrong verdict
+description: The tool gave a wrong answer for a policy
+labels: [wrong verdict]
+body:
+  - type: input
+    id: url
+    attributes: {label: Link to the policy}
+    validations: {required: true}
+  - type: input
+    id: requirement
+    attributes: {label: Requirement, placeholder: "for example N6"}
+    validations: {required: true}
+  - type: textarea
+    id: sentence
+    attributes: {label: What the tool said, and the sentence that shows the mistake}
+    validations: {required: true}

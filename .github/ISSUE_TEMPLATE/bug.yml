@@ -1,0 +1,11 @@
+name: Bug
+description: The program stops or does something unexpected
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes: {label: What you did and what happened, description: "Include the command and the message. Never include your API key."}
+    validations: {required: true}
+  - type: input
+    id: system
+    attributes: {label: System and Python version}

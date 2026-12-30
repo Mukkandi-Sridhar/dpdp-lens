@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Mukkandi"
     given-names: "Sridhar"
-version: 0.1.0
-date-released: 2026-12-24
+version: 0.2.0
+date-released: 2026-12-30
 license: Apache-2.0
 repository-code: "https://github.com/Mukkandi-Sridhar/dpdp-lens"

@@ -1,0 +1,16 @@
+name: Legal correction
+description: A requirement does not match the DPDP Act or Rules
+labels: [legal]
+body:
+  - type: input
+    id: requirement
+    attributes: {label: Requirement, placeholder: "for example R5"}
+    validations: {required: true}
+  - type: input
+    id: section
+    attributes: {label: Section or rule, placeholder: "for example Act s.12(3), with a link to the official text"}
+    validations: {required: true}
+  - type: textarea
+    id: change
+    attributes: {label: What is wrong and what it should say}
+    validations: {required: true}
